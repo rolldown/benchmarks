@@ -73,8 +73,6 @@ function escapeShellArg(arg) {
   }
 }
 
-// Run benchmark for all tools
-const tools = ['vite', 'rsbuild', 'rspack', 'rollup', 'rolldown', 'esbuild', 'bun'];
 const toolDisplayNames = {
   'vite': 'vite',
   'rsbuild': 'rsbuild',
@@ -82,8 +80,15 @@ const toolDisplayNames = {
   'rollup': 'rollup',
   'rolldown': 'rolldown',
   'esbuild': 'esbuild',
+  'parcel': 'parcel',
   'bun': 'bun'
 };
+const { scripts = {} } = JSON.parse(readFileSync(join(app, 'package.json'), 'utf-8'));
+const tools = Object.keys(toolDisplayNames).filter(tool => Object.hasOwn(scripts, `build:${tool}`));
+if (tools.length === 0) {
+  console.error(`Error: App directory '${app}' has no benchmark build scripts`);
+  process.exit(1);
+}
 const tempJsonFile = '.bench-temp.json';
 
 // Build hyperfine command with proper quoting
@@ -181,6 +186,7 @@ function getToolVersions() {
     'rollup': 'pnpm rollup --version',
     'rolldown': 'pnpm rolldown --version',
     'esbuild': 'pnpm esbuild --version',
+    'parcel': 'pnpm parcel --version',
     'bun': 'bun --version',
   };
 

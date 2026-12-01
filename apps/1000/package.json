@@ -10,6 +10,7 @@
     "build:rspack": "rspack build --config rspack.config.mjs",
     "build:rollup": "rollup --config rollup.config.mjs",
     "build:esbuild": "esbuild ./src/index.jsx --bundle --outdir=dist-esbuild --minify --sourcemap",
+    "build:parcel": "parcel build ./src/index.jsx --dist-dir dist-parcel",
     "build:bun": "bun build ./src/index.jsx --outdir=dist-bun --production --sourcemap"
   },
   "keywords": [],
