@@ -25,6 +25,7 @@
 		"@swc/core": "1.16.18",
 		"esbuild": "0.28.2",
 		"glob": "13.0.6",
+		"parcel": "3.0.0-alpha.5",
 		"rolldown": "1.2.14",
 		"rollup": "4.64.5",
 		"rollup-plugin-esbuild": "6.2.1",

@@ -83,6 +83,12 @@ jobs:
           node --run build:esbuild
           ls -lh dist-esbuild
 
+      - name: Test Parcel build
+        working-directory: apps/10000
+        run: |
+          node --run build:parcel
+          ls -lh dist-parcel
+
       - name: Test Bun build
         working-directory: apps/10000
         run: |

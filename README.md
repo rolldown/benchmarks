@@ -29,7 +29,8 @@ All tools are configured to use a minimal configuration that:
   hyperfine --warmup 1 --runs 3 \
     'node --run build:rolldown' \
     'node --run build:esbuild' \
-    'node --run build:rspack'
+    'node --run build:rspack' \
+    'node --run build:parcel'
   ```
 
 ### Result Variance

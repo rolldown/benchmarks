@@ -7,7 +7,14 @@
     "build:rspack": "rspack build --config rspack.config.mjs",
     "build:rollup": "rollup --config rollup.config.mjs",
     "build:esbuild": "esbuild ./src/entry.ts --bundle --outdir=dist-esbuild --platform=node --minify --sourcemap",
+    "build:parcel": "parcel build ./src/entry.ts --dist-dir dist-parcel",
     "build:bun": "bun build ./src/entry.ts --outdir=dist-bun --production --sourcemap"
+  },
+  "targets": {
+    "default": {
+      "context": "node",
+      "includeNodeModules": true
+    }
   },
   "keywords": [],
   "author": "",

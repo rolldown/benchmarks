@@ -57,6 +57,9 @@ importers:
       glob:
         specifier: 13.0.6
         version: 13.0.6
+      parcel:
+        specifier: 3.0.0-alpha.5
+        version: 3.0.0-alpha.5
       rolldown:
         specifier: 1.2.14
         version: 1.2.14
@@ -357,6 +360,50 @@ packages:
 
   '@oxc-project/types@0.154.0':
     resolution: {integrity: sha512-KYOUGQFlLWR+s4QMV2Q9ko38TZm7EdO87Qm7rvZLqk/webse/cDjtyxKhg/47l0byCbs/k46LT8qc4PKjAikzA==}
+
+  '@parcel/parcel3-darwin-arm64@3.0.0-alpha.5':
+    resolution: {integrity: sha512-uJ7obUu/oDHZTSdJSH7u2ntxyHSxyqbnjeLaG4TxeDrwDcOPPx9aGyoyzFGZ9ngAPw0mHuzxF0TTfZIJ5rKDlg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@parcel/parcel3-darwin-x64@3.0.0-alpha.5':
+    resolution: {integrity: sha512-OgQq2ZSPCrY7SyxUJobvSkvtFQkyR0frbfVDIfGeJpIas4Olp2+eeZr//t3XFNahdHMywvv01tcfv1U4rBNuyA==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@parcel/parcel3-linux-arm64-musl@3.0.0-alpha.5':
+    resolution: {integrity: sha512-y11+qbyLm6yFVib3ILR5KQp89Lq1/EWTxldLF+xd8rqiF0FstbtmiO0oqbPPj5iRGxkTvA5e/041HDdrFRuiqA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@parcel/parcel3-linux-arm64@3.0.0-alpha.5':
+    resolution: {integrity: sha512-9pqJjRz66Borcs5CCuNYx/QgytehEaoJh8+TBNce5Umhev/nqyKmAoLHA/pz1c7TPpjaqNx9/68ABTz+LX/Zww==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@parcel/parcel3-linux-x64-musl@3.0.0-alpha.5':
+    resolution: {integrity: sha512-SfKVOfhL9WmrEccJGRpDL7dEZWHO1LmicE0NFYE+RqvJrUJaLPhgagbA9l61VZKmQo9OUdChNVtSG6BM5d6WNQ==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@parcel/parcel3-linux-x64@3.0.0-alpha.5':
+    resolution: {integrity: sha512-Af6+oKEX8KKhtxtszXnFcrlO0vSiab2lv9q5Mi1EVekOZYPdyaPZh6d3k31jI2n0C/nOOsQTj4Hg66f22ESNCw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@parcel/parcel3-win32-arm64@3.0.0-alpha.5':
+    resolution: {integrity: sha512-66W7HR51MKfHmTa9PKATbA651CE0SuO12PDI4LUx4BJ2Qz7gyVgSJpxB0HdDcUYpvIGuz8YF04kRQ6DBE/swrQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@parcel/parcel3-win32-x64@3.0.0-alpha.5':
+    resolution: {integrity: sha512-7oul5Kxf2JbB90O2znQXEi7aSKvy281bPTOcbo9imNffO4s0T9hbChlUqya7zewK67j87qq8dM3Nkpiu8fSzmg==}
+    cpu: [x64]
+    os: [win32]
 
   '@rc-component/async-validator@6.0.0':
     resolution: {integrity: sha512-D3AGQwdyE58gmvx6waVSXJ80JGO+IY5L2O8HDnSOex7JNlzB3GuN/4hyHNTdhy2qtOhkpbIjmeAN3tL993wKbA==}
@@ -1564,6 +1611,11 @@ packages:
     resolution: {integrity: sha512-wRNIrw4DmVLKQlbgOMdkMx27Wrpzes2hh5Jtbi2bjPd+4wJstWIqP5A+lscnqbm0xxmT5Bpg8Lec5ItEBwx6BQ==}
     engines: {node: '>=18'}
 
+  parcel@3.0.0-alpha.5:
+    resolution: {integrity: sha512-uSmM3tPUo316EhVJ4nB/fSRCqy9wT1tWDXfDKq4FvxPCbnzfYmCIIW8SWVFdhJnP1aiJRQcTmUsao6KZyCaCGg==}
+    engines: {node: '>= 18'}
+    hasBin: true
+
   path-parse@1.0.7:
     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
 
@@ -2022,6 +2074,30 @@ snapshots:
     optional: true
 
   '@oxc-project/types@0.154.0': {}
+
+  '@parcel/parcel3-darwin-arm64@3.0.0-alpha.5':
+    optional: true
+
+  '@parcel/parcel3-darwin-x64@3.0.0-alpha.5':
+    optional: true
+
+  '@parcel/parcel3-linux-arm64-musl@3.0.0-alpha.5':
+    optional: true
+
+  '@parcel/parcel3-linux-arm64@3.0.0-alpha.5':
+    optional: true
+
+  '@parcel/parcel3-linux-x64-musl@3.0.0-alpha.5':
+    optional: true
+
+  '@parcel/parcel3-linux-x64@3.0.0-alpha.5':
+    optional: true
+
+  '@parcel/parcel3-win32-arm64@3.0.0-alpha.5':
+    optional: true
+
+  '@parcel/parcel3-win32-x64@3.0.0-alpha.5':
+    optional: true
 
   '@rc-component/async-validator@6.0.0':
     dependencies:
@@ -3131,6 +3207,17 @@ snapshots:
   neo-async@2.6.2: {}
 
   node-releases@2.0.51: {}
+
+  parcel@3.0.0-alpha.5:
+    optionalDependencies:
+      '@parcel/parcel3-darwin-arm64': 3.0.0-alpha.5
+      '@parcel/parcel3-darwin-x64': 3.0.0-alpha.5
+      '@parcel/parcel3-linux-arm64': 3.0.0-alpha.5
+      '@parcel/parcel3-linux-arm64-musl': 3.0.0-alpha.5
+      '@parcel/parcel3-linux-x64': 3.0.0-alpha.5
+      '@parcel/parcel3-linux-x64-musl': 3.0.0-alpha.5
+      '@parcel/parcel3-win32-arm64': 3.0.0-alpha.5
+      '@parcel/parcel3-win32-x64': 3.0.0-alpha.5
 
   path-parse@1.0.7: {}
 
