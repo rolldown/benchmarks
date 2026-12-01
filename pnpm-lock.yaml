@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  parcel@3.0.0-alpha.5: 03f763f3b4a4b438a6a017a6f2565f3677fc7a04c589691f5431ca1d24d15b76
+
 importers:
 
   .:
@@ -59,7 +62,7 @@ importers:
         version: 13.0.6
       parcel:
         specifier: 3.0.0-alpha.5
-        version: 3.0.0-alpha.5
+        version: 3.0.0-alpha.5(patch_hash=03f763f3b4a4b438a6a017a6f2565f3677fc7a04c589691f5431ca1d24d15b76)
       rolldown:
         specifier: 1.2.14
         version: 1.2.14
@@ -3208,7 +3211,7 @@ snapshots:
 
   node-releases@2.0.51: {}
 
-  parcel@3.0.0-alpha.5:
+  parcel@3.0.0-alpha.5(patch_hash=03f763f3b4a4b438a6a017a6f2565f3677fc7a04c589691f5431ca1d24d15b76):
     optionalDependencies:
       '@parcel/parcel3-darwin-arm64': 3.0.0-alpha.5
       '@parcel/parcel3-darwin-x64': 3.0.0-alpha.5

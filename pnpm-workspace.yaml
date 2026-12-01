@@ -9,3 +9,6 @@ onlyBuiltDependencies:
 minimumReleaseAgeExclude:
   - rolldown
   - '@rolldown/*'
+
+patchedDependencies:
+  parcel@3.0.0-alpha.5: patches/parcel@3.0.0-alpha.5.patch
