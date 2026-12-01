@@ -61,7 +61,6 @@ Due to different native languages and architectural differences, the results may
 | esbuild  | 0.28.2  |       2579.24 ±  11.59 ms | 2.6x       | 5.68 MB | 38 B      | 14.26 MB   |
 | rspack   | 2.2.8   |       4267.92 ± 157.08 ms | 4.3x       | 4.95 MB | not found | 12.24 MB   |
 | rsbuild  | 2.2.12  |       4672.19 ±  54.33 ms | 4.7x       | 4.95 MB | not found | 12.08 MB   |
-| rollup   | 4.64.5  |    572839.32 ± 9773.37 ms | 574.7x     | 5.11 MB | not found | 12.46 MB   |
 
 
 ### macOS Latest (updated 2026-11-08)
@@ -74,7 +73,6 @@ Due to different native languages and architectural differences, the results may
 | rolldown | 1.2.14  |      3953.68 ± 2598.60 ms | 3.7x       | 5.00 MB | not found | 13.59 MB   |
 | rspack   | 2.2.8   |      5053.84 ± 1523.86 ms | 4.7x       | 4.95 MB | not found | 12.24 MB   |
 | rsbuild  | 2.2.12  |      5178.17 ± 1600.49 ms | 4.8x       | 4.95 MB | not found | 12.08 MB   |
-| rollup   | 4.64.5  |  202517.24 ± 171901.00 ms | 188.6x     | 5.11 MB | not found | 12.46 MB   |
 
 
 ### Windows Latest (updated 2026-11-08)
@@ -87,7 +85,6 @@ Due to different native languages and architectural differences, the results may
 | esbuild  | 0.28.2  |      4714.45 ± 1030.88 ms | 2.3x       | 5.68 MB | 38 B      | 14.68 MB   |
 | rspack   | 2.2.8   |       5127.36 ±  51.92 ms | 2.5x       | 4.95 MB | not found | 12.66 MB   |
 | rsbuild  | 2.2.12  |       5552.22 ±  34.78 ms | 2.8x       | 4.95 MB | not found | 12.50 MB   |
-| rollup   | 4.64.5  |   685201.25 ± 13294.71 ms | 339.4x     | 5.11 MB | not found | 12.83 MB   |
 
 
 <!-- BENCHMARK_END -->
