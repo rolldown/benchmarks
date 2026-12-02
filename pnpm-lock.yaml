@@ -4,6 +4,24 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  rolldown@1.3.4>@rolldown/binding-android-arm-eabi: '-'
+  rolldown@1.3.4>@rolldown/binding-android-arm64: '-'
+  rolldown@1.3.4>@rolldown/binding-darwin-arm64: '-'
+  rolldown@1.3.4>@rolldown/binding-darwin-x64: '-'
+  rolldown@1.3.4>@rolldown/binding-freebsd-x64: '-'
+  rolldown@1.3.4>@rolldown/binding-linux-arm-gnueabihf: '-'
+  rolldown@1.3.4>@rolldown/binding-linux-arm64-gnu: '-'
+  rolldown@1.3.4>@rolldown/binding-linux-arm64-musl: '-'
+  rolldown@1.3.4>@rolldown/binding-linux-ppc64-gnu: '-'
+  rolldown@1.3.4>@rolldown/binding-linux-s390x-gnu: '-'
+  rolldown@1.3.4>@rolldown/binding-linux-x64-gnu: '-'
+  rolldown@1.3.4>@rolldown/binding-linux-x64-musl: '-'
+  rolldown@1.3.4>@rolldown/binding-openharmony-arm64: '-'
+  rolldown@1.3.4>@rolldown/binding-wasm32-wasi: '-'
+  rolldown@1.3.4>@rolldown/binding-win32-arm64-msvc: '-'
+  rolldown@1.3.4>@rolldown/binding-win32-x64-msvc: '-'
+
 patchedDependencies:
   parcel@3.0.0-alpha.5: 03f763f3b4a4b438a6a017a6f2565f3677fc7a04c589691f5431ca1d24d15b76
 
@@ -46,14 +64,63 @@ importers:
         specifier: 3.0.0-alpha.5
         version: 3.0.0-alpha.5(patch_hash=03f763f3b4a4b438a6a017a6f2565f3677fc7a04c589691f5431ca1d24d15b76)
       rolldown:
-        specifier: 1.2.14
-        version: 1.2.14
+        specifier: https://pkg.pr.new/rolldown/rolldown@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
       terser-webpack-plugin:
         specifier: 5.6.1
         version: 5.6.1(@swc/core@1.16.18(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.29)(webpack@5.105.4(@swc/core@1.16.18(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.29))
       vite:
         specifier: 8.3.4
         version: 8.3.4(@types/node@25.5.0)(esbuild@0.28.2)(terser@5.46.1)
+    optionalDependencies:
+      '@rolldown/binding-android-arm-eabi':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm-eabi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm-eabi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-android-arm64':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-darwin-arm64':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-darwin-x64':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-freebsd-x64':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-freebsd-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-freebsd-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-linux-arm-gnueabihf':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm-gnueabihf@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm-gnueabihf@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-linux-arm64-gnu':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-linux-arm64-musl':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-linux-ppc64-gnu':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-ppc64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-ppc64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-linux-s390x-gnu':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-s390x-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-s390x-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-linux-x64-gnu':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-linux-x64-musl':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-openharmony-arm64':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-openharmony-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-openharmony-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-wasm32-wasi':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-wasm32-wasi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-wasm32-wasi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-win32-arm64-msvc':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-arm64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-arm64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+      '@rolldown/binding-win32-x64-msvc':
+        specifier: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-x64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
+        version: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-x64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf
 
   apps/1000: {}
 
@@ -323,6 +390,9 @@ packages:
 
   '@oxc-project/types@0.154.0':
     resolution: {integrity: sha512-KYOUGQFlLWR+s4QMV2Q9ko38TZm7EdO87Qm7rvZLqk/webse/cDjtyxKhg/47l0byCbs/k46LT8qc4PKjAikzA==}
+
+  '@oxc-project/types@0.161.0':
+    resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
 
   '@parcel/parcel3-darwin-arm64@3.0.0-alpha.5':
     resolution: {integrity: sha512-uJ7obUu/oDHZTSdJSH7u2ntxyHSxyqbnjeLaG4TxeDrwDcOPPx9aGyoyzFGZ9ngAPw0mHuzxF0TTfZIJ5rKDlg==}
@@ -657,8 +727,22 @@ packages:
     cpu: [arm]
     os: [android]
 
+  '@rolldown/binding-android-arm-eabi@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm-eabi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-C0TZaC2FpSOnsuAN9zaNKTLvv2Dfc4Dnq4wlyDsIKWmY4k74ziznE48HsvgdzXRzg1g64sgKtnnS0GSQxIaHnA==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm-eabi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [android]
+
   '@rolldown/binding-android-arm64@1.2.14':
     resolution: {integrity: sha512-QiVxHofl6A8lQU7WAtOUY4QMVZXohxwz7WJJoeh8NBEUyKfIkMRKhYyq8az/1RypNiIXzNTtiS6KwHz0erxYRQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [android]
+
+  '@rolldown/binding-android-arm64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-HmJuhdTu4NRW7qSbVjthkjUOyTfdBUTZqM8XOIuEGVD5vWMiBsZ95Sdk1JPk9tS2osm6fodRsIAyuaH891apzQ==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
@@ -669,8 +753,22 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
+  '@rolldown/binding-darwin-arm64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-q/jykvzaaMSxK6iW89NKiObokr7QLuNTm/zhPI20vFa8LCxsGIZ7q/WBuPdVtFPmFMQtngBs3uEY7FiZ2oFCEA==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [darwin]
+
   '@rolldown/binding-darwin-x64@1.2.14':
     resolution: {integrity: sha512-hyMKEGatjmBYCs/Q4sbIcL/GqpFEqsX3wc+HYVQ/85A4rxc1o7rPm4DUI4GV4k/h0ITddwFSGpqQunI14GXjTA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [darwin]
+
+  '@rolldown/binding-darwin-x64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-wYs5BDgzksVROSDJm5uCEIOIxu0UDMuSdfjye0ETiCEpZhM80UYWvRQxLm/F090WoaBZjaZaomGoVaQA+vuGEg==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
@@ -681,14 +779,36 @@ packages:
     cpu: [x64]
     os: [freebsd]
 
+  '@rolldown/binding-freebsd-x64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-freebsd-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-ZW2JqyxAbELWwNkYc+9tEvVR4tZEt4rm36JIlIrpT2Id7saYHQNoIgj9MHCilx/Z4KTzrmP5ma8TrJ0mF3tVhQ==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-freebsd-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [freebsd]
+
   '@rolldown/binding-linux-arm-gnueabihf@1.2.14':
     resolution: {integrity: sha512-BqwKsdZQf6EqVWr8fv2MrDYzAvOZ7+NYFSJESRGs87fkseEhs0TU9TXgRJTkZoRRkxTizyEg1LKUXfU3/78uqg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
+  '@rolldown/binding-linux-arm-gnueabihf@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm-gnueabihf@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-zAGaa8LZrpJXRPD3skCj21y3CFrUpXeB1q+ZNIOlOGdXTnem/jNtty9ho9Yz54v11LYgcs97dd/QAhSbnnnxpg==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm-gnueabihf@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [linux]
+
   '@rolldown/binding-linux-arm64-gnu@1.2.14':
     resolution: {integrity: sha512-SD9kY8M009x/7s57Z1dgUVlP5+uYBgKQK0Tkr1WIWngrtUJmRCW1RJFMY7QDla2khXhmg2i5Io7MUjcmZNZ/KQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rolldown/binding-linux-arm64-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-hUjFQPkrLELcThGPv99FhGaqxQicLIvjbtTBsCMtf0OAIc9OuUPCeABMpXcw4HpjB2/wBIJhiIUYACQ5mkUQCA==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
@@ -701,8 +821,24 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@rolldown/binding-linux-arm64-musl@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-K1zluyCwkECbA0jK85RkLa21RUeK1BQSkJBnw6vE5xkJLUuzhBkTqKcjiKPO1W74+dHaLwCZK46OvtDssfPycg==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
   '@rolldown/binding-linux-ppc64-gnu@1.2.14':
     resolution: {integrity: sha512-4+Kl8daPV8NDHaD7mfCcc1pRM+Qg7ab8DyMm5FG5WoZgv4h2i3KFN1CybYBNbQqmuYm7ftJLvmMI1eHYJ22S/Q==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rolldown/binding-linux-ppc64-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-ppc64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-mHQtG0mvG2wMg4yRTqxox19xDkW6a8iF5lXdgRQnEHaqfeEJPHzffo/1J/daFWMX8yNAteqBLafP61EiO9aCGw==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-ppc64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
@@ -715,8 +851,24 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@rolldown/binding-linux-s390x-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-s390x-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-ZgwHhkbZw0+I7RL8YW3qFurKC888w7DzNzM605R8zxGpSbd7bLLjKm8Jd99t+o/he5RDPT1zUNNdu8wzNDybNA==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-s390x-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
   '@rolldown/binding-linux-x64-gnu@1.2.14':
     resolution: {integrity: sha512-WxalXzgrLVpKC93xfpaJ3gCXUWzeCr+FRCbDVD2mUAy4L6Vo3lNVz0epUEUpxPWJkLNYUwM4OSIikv36OJ9mLg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rolldown/binding-linux-x64-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-gBB/UBJVyCV0d24WyIyVvjeTmObZn5WfN4dyyypCAKSH+gZjqAHmFtIcggl6CjeLgSBxbPZgDHGeJBDsEstBOg==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
@@ -729,11 +881,32 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@rolldown/binding-linux-x64-musl@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-X2I9YoIwUBIYz4hGfiCdobyX0CQ9Or53z7khUP8UggKhDMdNcIJl+oE2bQVjpXaprYBH1m4rPCL5CkTTP70Q+g==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
   '@rolldown/binding-openharmony-arm64@1.2.14':
     resolution: {integrity: sha512-qyr5XiNGxm2ytx17vvtcJ9nXn6v1gENETi503bJx3OGwZ1tSonj7BosxbMa/xeAfSl5iS9X6KjEWYXLu6v1L7Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
+
+  '@rolldown/binding-openharmony-arm64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-openharmony-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-VPVE0JrIoTUwXe6dEpjM0K/j7myAQE/YzFpeZftbQRmr5WN9RIueG/U+K+kEoITbO0yQUlPbI7W+mqoPHLueog==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-openharmony-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [openharmony]
+
+  '@rolldown/binding-wasm32-wasi@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-wasm32-wasi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-K5yIqJxlJF5kDjMDKxWDWxycAqNTDWzWU6mzDgL0TRItCPDRD6fiGChcwP2cs7IVKkJk80H2zsliAymSBmlq6Q==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-wasm32-wasi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    cpu: [wasm32]
 
   '@rolldown/binding-win32-arm64-msvc@1.2.14':
     resolution: {integrity: sha512-oA4o5o0S2yB199YyYXDzKUv1Z56Rc+mgOjwm7Z/vJ9Z8igiDPYvoOuDyo6g7AK/ZaF09nPhDKVnGBcYHO11GXA==}
@@ -741,8 +914,22 @@ packages:
     cpu: [arm64]
     os: [win32]
 
+  '@rolldown/binding-win32-arm64-msvc@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-arm64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-NpDpktMEYxI1/EsypRs8pEJUargF7F0EAB7oMhwVJIzRozo5t7V8ItnBR7w6FsInj5okCK7MlhHB5S8OHDYEoQ==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-arm64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [win32]
+
   '@rolldown/binding-win32-x64-msvc@1.2.14':
     resolution: {integrity: sha512-9mE94bf2GZUaR/fUSXCMpBoWkctu421Mi0ORpm4zqfbkjKep7RxzPFa5etcGs5h+2KApoWBOA/hAJa/7saGgEQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [win32]
+
+  '@rolldown/binding-win32-x64-msvc@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-x64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    resolution: {integrity: sha512-w3QKlTEPEVmippCOxbv0nd58e0TpsIxzCa8ACYApz1zbHZTzeSvqk2yI0bB0GXCKo0iTFPBZmUADqwo+iAlEBQ==, tarball: https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-x64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -1372,6 +1559,12 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
+  rolldown@https://pkg.pr.new/rolldown/rolldown@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf:
+    resolution: {integrity: sha512-FMmiooaPALN4OH1mf0XjLs6IvQjcqXoknEVnytX0yUdOUBXKThn37A5s0+Qyn/kfxYGAB1LqmQfaKiqkISpJCw==, tarball: https://pkg.pr.new/rolldown/rolldown@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf}
+    version: 1.3.4
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
@@ -1724,6 +1917,8 @@ snapshots:
     optional: true
 
   '@oxc-project/types@0.154.0': {}
+
+  '@oxc-project/types@0.161.0': {}
 
   '@parcel/parcel3-darwin-arm64@3.0.0-alpha.5':
     optional: true
@@ -2100,46 +2295,96 @@ snapshots:
   '@rolldown/binding-android-arm-eabi@1.2.14':
     optional: true
 
+  '@rolldown/binding-android-arm-eabi@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm-eabi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
   '@rolldown/binding-android-arm64@1.2.14':
+    optional: true
+
+  '@rolldown/binding-android-arm64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
     optional: true
 
   '@rolldown/binding-darwin-arm64@1.2.14':
     optional: true
 
+  '@rolldown/binding-darwin-arm64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
   '@rolldown/binding-darwin-x64@1.2.14':
+    optional: true
+
+  '@rolldown/binding-darwin-x64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
     optional: true
 
   '@rolldown/binding-freebsd-x64@1.2.14':
     optional: true
 
+  '@rolldown/binding-freebsd-x64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-freebsd-x64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
   '@rolldown/binding-linux-arm-gnueabihf@1.2.14':
+    optional: true
+
+  '@rolldown/binding-linux-arm-gnueabihf@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm-gnueabihf@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
     optional: true
 
   '@rolldown/binding-linux-arm64-gnu@1.2.14':
     optional: true
 
+  '@rolldown/binding-linux-arm64-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
   '@rolldown/binding-linux-arm64-musl@1.2.14':
+    optional: true
+
+  '@rolldown/binding-linux-arm64-musl@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
     optional: true
 
   '@rolldown/binding-linux-ppc64-gnu@1.2.14':
     optional: true
 
+  '@rolldown/binding-linux-ppc64-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-ppc64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
   '@rolldown/binding-linux-s390x-gnu@1.2.14':
+    optional: true
+
+  '@rolldown/binding-linux-s390x-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-s390x-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
     optional: true
 
   '@rolldown/binding-linux-x64-gnu@1.2.14':
     optional: true
 
+  '@rolldown/binding-linux-x64-gnu@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-gnu@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
   '@rolldown/binding-linux-x64-musl@1.2.14':
+    optional: true
+
+  '@rolldown/binding-linux-x64-musl@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-musl@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
     optional: true
 
   '@rolldown/binding-openharmony-arm64@1.2.14':
     optional: true
 
+  '@rolldown/binding-openharmony-arm64@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-openharmony-arm64@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
+  '@rolldown/binding-wasm32-wasi@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-wasm32-wasi@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    dependencies:
+      '@oxc-project/types': 0.161.0
+    optional: true
+
   '@rolldown/binding-win32-arm64-msvc@1.2.14':
     optional: true
 
+  '@rolldown/binding-win32-arm64-msvc@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-arm64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
+    optional: true
+
   '@rolldown/binding-win32-x64-msvc@1.2.14':
+    optional: true
+
+  '@rolldown/binding-win32-x64-msvc@https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-x64-msvc@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf':
     optional: true
 
   '@rolldown/pluginutils@1.0.0': {}
@@ -2749,6 +2994,11 @@ snapshots:
       '@rolldown/binding-openharmony-arm64': 1.2.14
       '@rolldown/binding-win32-arm64-msvc': 1.2.14
       '@rolldown/binding-win32-x64-msvc': 1.2.14
+
+  rolldown@https://pkg.pr.new/rolldown/rolldown@78a309bb41399c79f2b67f2f83126f6e4f6ccfbf:
+    dependencies:
+      '@oxc-project/types': 0.161.0
+      '@rolldown/pluginutils': 1.0.0
 
   scheduler@0.28.0: {}
 

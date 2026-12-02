@@ -12,3 +12,27 @@ minimumReleaseAgeExclude:
 
 patchedDependencies:
   parcel@3.0.0-alpha.5: patches/parcel@3.0.0-alpha.5.patch
+
+# Keep Vite's bindings out of the preview's module lookup path.
+hoistPattern:
+  - '*'
+  - '!@rolldown/binding-*'
+
+# Declare the preview bindings as direct optional dependencies for pnpm's tarball policy.
+overrides:
+  'rolldown@1.3.4>@rolldown/binding-android-arm-eabi': '-'
+  'rolldown@1.3.4>@rolldown/binding-android-arm64': '-'
+  'rolldown@1.3.4>@rolldown/binding-darwin-arm64': '-'
+  'rolldown@1.3.4>@rolldown/binding-darwin-x64': '-'
+  'rolldown@1.3.4>@rolldown/binding-freebsd-x64': '-'
+  'rolldown@1.3.4>@rolldown/binding-linux-arm-gnueabihf': '-'
+  'rolldown@1.3.4>@rolldown/binding-linux-arm64-gnu': '-'
+  'rolldown@1.3.4>@rolldown/binding-linux-arm64-musl': '-'
+  'rolldown@1.3.4>@rolldown/binding-linux-ppc64-gnu': '-'
+  'rolldown@1.3.4>@rolldown/binding-linux-s390x-gnu': '-'
+  'rolldown@1.3.4>@rolldown/binding-linux-x64-gnu': '-'
+  'rolldown@1.3.4>@rolldown/binding-linux-x64-musl': '-'
+  'rolldown@1.3.4>@rolldown/binding-openharmony-arm64': '-'
+  'rolldown@1.3.4>@rolldown/binding-wasm32-wasi': '-'
+  'rolldown@1.3.4>@rolldown/binding-win32-arm64-msvc': '-'
+  'rolldown@1.3.4>@rolldown/binding-win32-x64-msvc': '-'
