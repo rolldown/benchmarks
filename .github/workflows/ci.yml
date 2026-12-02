@@ -107,26 +107,40 @@ jobs:
   update-readme:
     needs: benchmark
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.TOKEN }}
+          persist-credentials: false
 
       - name: Download all benchmark results
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          pattern: benchmark-*
           path: ./results
 
-      - uses: oxc-project/setup-node@f46a72f95efdc55273fcd042d61c84e723b2892c # v1.4.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
 
       - name: Update README
         run: node scripts/update-readme.mjs
 
-      - uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
+      - name: Upload generated README
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: readme-artifact
+        with:
+          name: generated-readme
+          path: README.md
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Commit generated README
+        uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
+        id: readme-commit
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:
           commit_message: |-
@@ -134,3 +148,20 @@ jobs:
 
             Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           file_pattern: README.md
+          skip_fetch: true
+          skip_checkout: true
+          skip_push: true
+
+      - name: Publish README
+        if: steps.readme-commit.outputs.changes_detected == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+          README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::The TOKEN secret is unavailable. Download the generated README at $README_ARTIFACT_URL"
+          elif ! git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
+            echo "::warning::The README push failed. Download the generated README at $README_ARTIFACT_URL"
+          fi
