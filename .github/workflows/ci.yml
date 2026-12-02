@@ -107,7 +107,6 @@ jobs:
   update-readme:
     needs: benchmark
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
 
@@ -122,42 +121,47 @@ jobs:
           pattern: benchmark-*
           path: ./results
 
-      - uses: oxc-project/setup-node@f46a72f95efdc55273fcd042d61c84e723b2892c # v1.4.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
 
       - name: Update README
         run: node scripts/update-readme.mjs
 
       - name: Upload generated README
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: readme-artifact
         with:
           name: generated-readme
           path: README.md
           if-no-files-found: error
           overwrite: true
 
-      - name: Check README publishing credentials
-        id: publish
-        if: github.event_name == 'push'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ] || ! gh api "repos/$GITHUB_REPOSITORY" --jq '.permissions.push' | grep -qx true; then
-            echo "::warning::The TOKEN secret needs a credential authorized to push to main. Download the generated-readme artifact for this run."
-            exit 0
-          fi
-
-          git config --local --add credential.https://github.com.helper ''
-          git config --local --add credential.https://github.com.helper '!gh auth git-credential'
-          echo 'enabled=true' >> "$GITHUB_OUTPUT"
-
-      - uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
-        if: steps.publish.outputs.enabled == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.TOKEN }}
+      - name: Commit generated README
+        uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
+        id: readme-commit
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:
           commit_message: |-
             chore: update benchmark results in README [skip ci]
 
             Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           file_pattern: README.md
+          skip_fetch: true
+          skip_checkout: true
+          skip_push: true
+
+      - name: Publish README
+        if: steps.readme-commit.outputs.changes_detected == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+          README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::The TOKEN secret is unavailable. Download the generated README at $README_ARTIFACT_URL"
+          elif ! git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
+            echo "::warning::The README push failed. Download the generated README at $README_ARTIFACT_URL"
+          fi
