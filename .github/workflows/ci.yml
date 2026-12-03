@@ -30,8 +30,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_OWNER: ${{ github.event.pull_request.head.repo.owner.login }}
         run: |
-          if ! readme_only=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA?per_page=1" \
+          if ! readme_only=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_OWNER:$HEAD_SHA?per_page=1" \
             --jq '.files | length == 1 and .[0].filename == "README.md" and .[0].previous_filename == null'); then
             echo "::warning::Could not determine the changed files. Running the full benchmark suite."
             readme_only=false
@@ -245,15 +246,23 @@ jobs:
           README_PR_URL: ${{ steps.readme-pr.outputs.pull-request-url }}
           README_PR_HEAD: ${{ steps.readme-pr.outputs.pull-request-head-sha }}
         run: |
-          # GitHub must enforce freshness when the PR actually merges.
-          if ! strict_rule=$(gh api --paginate "repos/$GITHUB_REPOSITORY/rules/branches/main" \
-            --jq '.[] | select(.type == "required_status_checks" and .parameters.strict_required_status_checks_policy == true) | .type'); then
-            echo "::warning::Could not read the rules for main. Review $README_PR_URL"
-          elif [ -z "$strict_rule" ]; then
-            echo "::notice::Auto-merge requires main to enforce up-to-date branches. Review $README_PR_URL"
-          elif ! gh pr merge "$README_PR_URL" --squash --auto --match-head-commit "$README_PR_HEAD"; then
-            echo "::warning::Could not enable auto-merge for $README_PR_URL"
-          fi
+          for delay in 2 4 0; do
+            # Recheck the benchmark inputs before requesting a merge.
+            if ! git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main; then
+              echo "::warning::Could not verify the benchmark source on main. Review $README_PR_URL"
+              exit 0
+            fi
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- . ':(exclude)README.md'; then
+              echo "::notice::Benchmark inputs on main have changed. A newer run can update $README_PR_URL"
+              exit 0
+            fi
+            if gh pr merge "$README_PR_URL" --squash --auto --match-head-commit "$README_PR_HEAD" ||
+              [ "$(gh pr view "$README_PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')" = 'true' ]; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::warning::Could not enable auto-merge for $README_PR_URL"
 
       - name: Report README publication failure
         if: >-
