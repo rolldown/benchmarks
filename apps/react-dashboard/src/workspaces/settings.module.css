@@ -1,0 +1,26 @@
+.preferences {
+  background: white;
+  padding: 10px 18px;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+}
+.preferences legend {
+  padding-inline: 6px;
+  font-weight: 650;
+}
+.preferences label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+.preferences label + label {
+  border-top: 1px solid var(--slate-100);
+}
+.preferences select {
+  border: 1px solid var(--slate-300);
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--slate-50);
+}

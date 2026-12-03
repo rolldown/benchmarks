@@ -1,0 +1,49 @@
+.plan {
+  padding: 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  background: white;
+}
+.plan h2 {
+  font-weight: 650;
+}
+.floor {
+  display: grid;
+  grid-template: 'receiving cold' 1fr 'bulk cold' 1fr 'bulk dispatch' 1fr / 1.4fr 1fr;
+  gap: 8px;
+  padding: 12px 0;
+}
+.floor button {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  text-align: left;
+  padding: 10px;
+  border: 1px dashed var(--slate-300);
+  border-radius: 5px;
+  background: var(--slate-50);
+  cursor: pointer;
+}
+.floor button:nth-child(1) {
+  grid-area: receiving;
+}
+.floor button:nth-child(2) {
+  grid-area: cold;
+}
+.floor button:nth-child(3) {
+  grid-area: bulk;
+}
+.floor button:nth-child(4) {
+  grid-area: dispatch;
+}
+.floor button[aria-pressed='true'] {
+  border-style: solid;
+  border-color: var(--indigo-500);
+  background: var(--indigo-50);
+}
+.floor meter {
+  width: 100%;
+}
+.plan output {
+  font-size: 0.9rem;
+}

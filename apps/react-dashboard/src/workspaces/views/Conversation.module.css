@@ -1,0 +1,72 @@
+.inbox {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 3fr;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.inbox nav {
+  padding: 10px;
+  background: var(--slate-50);
+}
+.inbox nav button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.inbox nav button[aria-pressed='true'] {
+  background: var(--indigo-100);
+}
+.inbox section {
+  padding: 16px;
+}
+.inbox h3,
+.inbox label {
+  font-weight: 600;
+}
+.incoming,
+.outgoing {
+  width: fit-content;
+  max-width: 85%;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.incoming {
+  background: var(--slate-100);
+}
+.outgoing {
+  margin-left: auto;
+  color: var(--indigo-700);
+  background: var(--indigo-50);
+}
+.inbox form {
+  margin-top: 18px;
+}
+.inbox textarea {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--slate-300);
+  border-radius: 5px;
+  padding: 6px 8px;
+  resize: vertical;
+}
+.inbox form button {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--indigo-600);
+  color: white;
+}
+.inbox form button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 650px) {
+  .inbox {
+    grid-template-columns: 1fr;
+  }
+}

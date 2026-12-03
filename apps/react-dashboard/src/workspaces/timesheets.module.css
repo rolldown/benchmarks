@@ -1,0 +1,38 @@
+.sheet {
+  padding: 16px;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  background: white;
+}
+.sheet legend {
+  padding-inline: 8px;
+  font-weight: 650;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 9px;
+}
+.week label {
+  display: grid;
+  gap: 6px;
+  color: var(--slate-700);
+  font-size: 0.9rem;
+}
+.week input {
+  border: 1px solid var(--slate-300);
+  border-radius: 6px;
+  padding: 8px;
+  min-width: 0;
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sheet output {
+  display: block;
+  margin-top: 14px;
+  padding-block: 8px;
+  text-align: right;
+  border-top: 1px solid var(--slate-200);
+  font-weight: 650;
+}
