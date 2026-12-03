@@ -189,7 +189,7 @@ jobs:
           commit-message: 'docs: update benchmark results in README'
           title: 'docs: update benchmark results in README'
           body: |
-            Generated from [this benchmark run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+            Generated from [this benchmark run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) at commit `${{ github.sha }}`.
 
       - name: Enable README pull request auto-merge
         if: steps.readme-pr.outcome == 'success' && steps.readme-pr.outputs.pull-request-number != ''
@@ -199,7 +199,13 @@ jobs:
           README_PR_URL: ${{ steps.readme-pr.outputs.pull-request-url }}
           README_PR_HEAD: ${{ steps.readme-pr.outputs.pull-request-head-sha }}
         run: |
-          if ! gh pr merge "$README_PR_URL" --squash --auto --match-head-commit "$README_PR_HEAD"; then
+          # GitHub must enforce freshness when the PR actually merges.
+          if ! strict_rule=$(gh api --paginate "repos/$GITHUB_REPOSITORY/rules/branches/main" \
+            --jq '.[] | select(.type == "required_status_checks" and .parameters.strict_required_status_checks_policy == true) | .type'); then
+            echo "::warning::Could not read the rules for main. Review $README_PR_URL"
+          elif [ -z "$strict_rule" ]; then
+            echo "::notice::Auto-merge requires main to enforce up-to-date branches. Review $README_PR_URL"
+          elif ! gh pr merge "$README_PR_URL" --squash --auto --match-head-commit "$README_PR_HEAD"; then
             echo "::warning::Could not enable auto-merge for $README_PR_URL"
           fi
 
