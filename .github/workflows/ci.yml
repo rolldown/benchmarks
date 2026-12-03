@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - README.md
   pull_request:
     types: [opened, synchronize]
 
@@ -138,40 +140,68 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
-      - name: Commit generated README
-        uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
-        id: readme-commit
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        with:
-          commit_message: |-
-            chore: update benchmark results in README [skip ci]
+      - name: Check whether to publish README
+        id: readme-changes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        shell: bash
+        run: |
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
 
-            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          file_pattern: README.md
-          skip_fetch: true
-          skip_checkout: true
-          skip_push: true
+          main_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$main_sha" = "$GITHUB_SHA" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping README publication because main has advanced."
+          fi
 
       - name: Create README publishing token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: readme-token
-        if: steps.readme-commit.outputs.changes_detected == 'true'
+        if: steps.readme-changes.outputs.publish == 'true'
         continue-on-error: true
         with:
           client-id: Iv23li5QsnVe8rZgmFqf # rolldown-guard
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: write
 
-      - name: Publish README
-        if: steps.readme-commit.outputs.changes_detected == 'true'
+      - name: Open or update README pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        id: readme-pr
+        if: steps.readme-token.outcome == 'success'
+        continue-on-error: true
+        with:
+          token: ${{ steps.readme-token.outputs.token }}
+          base: main
+          branch: automation/benchmark-readme
+          add-paths: README.md
+          sign-commits: true
+          commit-message: 'docs: update benchmark results in README'
+          title: 'docs: update benchmark results in README'
+          body: |
+            Generated from [this benchmark run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+
+      - name: Enable README pull request auto-merge
+        if: steps.readme-pr.outcome == 'success' && steps.readme-pr.outputs.pull-request-number != ''
         shell: bash
         env:
           GH_TOKEN: ${{ steps.readme-token.outputs.token }}
-          GIT_TERMINAL_PROMPT: '0'
-          README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
+          README_PR_URL: ${{ steps.readme-pr.outputs.pull-request-url }}
+          README_PR_HEAD: ${{ steps.readme-pr.outputs.pull-request-head-sha }}
         run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::Could not create a rolldown-guard token. Download the generated README at $README_ARTIFACT_URL"
-          elif ! git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
-            echo "::warning::The README push failed. Download the generated README at $README_ARTIFACT_URL"
+          if ! gh pr merge "$README_PR_URL" --squash --auto --match-head-commit "$README_PR_HEAD"; then
+            echo "::warning::Could not enable auto-merge for $README_PR_URL"
           fi
+
+      - name: Report README publication failure
+        if: >-
+          steps.readme-changes.outcome == 'failure' ||
+          steps.readme-token.outcome == 'failure' ||
+          steps.readme-pr.outcome == 'failure'
+        shell: bash
+        env:
+          README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
+        run: echo "::warning::Could not publish the README. Download it at $README_ARTIFACT_URL"
