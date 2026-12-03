@@ -2,166 +2,38 @@ name: CI
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref_name }}-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.ref_name != 'main' }}
+permissions:
+  contents: read
 
 jobs:
-  benchmark:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
-
-    steps:
-      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
-
-      - name: Collect system information
-        uses: kenchan0130/actions-system-info@ceae9371bdbf9ff80acc78f28f7824a39c9648b3 # v1.5.0
-        id: system-info
-
-      - name: Print system information
-        run: |
-          echo "::group::System Information"
-          echo "CPU Core: ${{ steps.system-info.outputs.cpu-core }}"
-          echo "CPU Model: ${{ steps.system-info.outputs.cpu-model }}"
-          echo "Hostname: ${{ steps.system-info.outputs.hostname }}"
-          echo "Kernel Release: ${{ steps.system-info.outputs.kernel-release }}"
-          echo "Kernel Version: ${{ steps.system-info.outputs.kernel-version }}"
-          echo "OS Name: ${{ steps.system-info.outputs.name }}"
-          echo "Platform: ${{ steps.system-info.outputs.platform }}"
-          echo "OS Release: ${{ steps.system-info.outputs.release }}"
-          echo "Total Memory: ${{ steps.system-info.outputs.totalmem }}"
-          echo "::endgroup::"
-
-      - uses: oxc-project/setup-node@f46a72f95efdc55273fcd042d61c84e723b2892c # v1.4.1
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-
-      - name: Install hyperfine
-        uses: taiki-e/install-action@f7e5d7c961414b23f5b25b2da9294395d08513ad # v2.87.26
-        with:
-          tool: hyperfine
-
-      - name: Test Vite build
-        working-directory: apps/10000
-        run: |
-          node --run build:vite
-          ls -lh dist-vite
-
-      - name: Test Rsbuild build
-        working-directory: apps/10000
-        run: |
-          node --run build:rsbuild
-          ls -lh dist-rsbuild
-
-      - name: Test Rspack build
-        working-directory: apps/10000
-        run: |
-          node --run build:rspack
-          ls -lh dist-rspack
-
-      - name: Test Rolldown build
-        working-directory: apps/10000
-        run: |
-          node --run build:rolldown
-          ls -lh dist-rolldown
-
-      - name: Test esbuild build
-        working-directory: apps/10000
-        run: |
-          node --run build:esbuild
-          ls -lh dist-esbuild
-
-      - name: Test Parcel build
-        working-directory: apps/10000
-        run: |
-          node --run build:parcel
-          ls -lh dist-parcel
-
-      - name: Test Bun build
-        working-directory: apps/10000
-        run: |
-          node --run build:bun
-          ls -lh dist-bun
-
-      - name: Run benchmark
-        run: node bench.mjs --app apps/10000 > benchmark-output.txt
-
-      - name: Upload benchmark results
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: benchmark-${{ matrix.os }}
-          path: benchmark-output.txt
-
-  update-readme:
-    needs: benchmark
+  verify-rolldown-guard:
+    if: github.ref == 'refs/heads/test/rolldown-guard-readme-auth'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
     steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: guard
+        with:
+          client-id: Iv23li5QsnVe8rZgmFqf
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Verify token repository scope
+        env:
+          GH_TOKEN: ${{ steps.guard.outputs.token }}
+          APP_SLUG: ${{ steps.guard.outputs.app-slug }}
+        run: |
+          test "$APP_SLUG" = rolldown-guard
+          test "$(gh api installation/repositories --jq '.repositories[].full_name')" = "$GITHUB_REPOSITORY"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Download all benchmark results
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: benchmark-*
-          path: ./results
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
-
-      - name: Update README
-        run: node scripts/update-readme.mjs
-
-      - name: Upload generated README
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        id: readme-artifact
-        with:
-          name: generated-readme
-          path: README.md
-          if-no-files-found: error
-          overwrite: true
-
-      - name: Commit generated README
-        uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
-        id: readme-commit
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        with:
-          commit_message: |-
-            chore: update benchmark results in README [skip ci]
-
-            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          file_pattern: README.md
-          skip_fetch: true
-          skip_checkout: true
-          skip_push: true
-
-      - name: Publish README
-        if: steps.readme-commit.outputs.changes_detected == 'true'
-        shell: bash
+      - name: Verify Git push to test branch
         env:
-          GH_TOKEN: ${{ secrets.TOKEN }}
+          GH_TOKEN: ${{ steps.guard.outputs.token }}
           GIT_TERMINAL_PROMPT: '0'
-          README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
         run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::The TOKEN secret is unavailable. Download the generated README at $README_ARTIFACT_URL"
-          elif ! git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
-            echo "::warning::The README push failed. Download the generated README at $README_ARTIFACT_URL"
-          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --allow-empty -m 'test: verify rolldown-guard Git authentication'
+          git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin "HEAD:$GITHUB_REF"
