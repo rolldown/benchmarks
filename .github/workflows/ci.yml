@@ -128,6 +128,21 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
 
+      - name: Check benchmark source on main
+        id: readme-source
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        shell: bash
+        run: |
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          if git diff --quiet HEAD origin/main -- . ':(exclude)README.md'; then
+            # An earlier README update can merge while benchmarks are running.
+            git switch --force-create main origin/main
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping README publication because files on main have changed."
+          fi
+
       - name: Update README
         run: node scripts/update-readme.mjs
 
@@ -140,21 +155,13 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
-      - name: Check whether to publish README
+      - name: Check for README changes
         id: readme-changes
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        continue-on-error: true
+        if: steps.readme-source.outputs.current == 'true'
         shell: bash
         run: |
-          if git diff --quiet -- README.md; then
-            exit 0
-          fi
-
-          main_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          if [ "$main_sha" = "$GITHUB_SHA" ]; then
+          if ! git diff --quiet -- README.md; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Skipping README publication because main has advanced."
           fi
 
       - name: Create README publishing token
@@ -198,7 +205,7 @@ jobs:
 
       - name: Report README publication failure
         if: >-
-          steps.readme-changes.outcome == 'failure' ||
+          steps.readme-source.outcome == 'failure' ||
           steps.readme-token.outcome == 'failure' ||
           steps.readme-pr.outcome == 'failure'
         shell: bash
