@@ -145,12 +145,65 @@ jobs:
         if: needs.detect-changes.outputs.readme-only != 'true'
         run: node bench.mjs --app apps/10000 > benchmark-output.txt
 
+      - name: Generate react-dashboard sources
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: node --run generate
+
+      - name: Test react-dashboard Vite build
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: |
+          node --run build:vite
+          ls -lh dist-vite
+
+      - name: Test react-dashboard Rsbuild build
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: |
+          node --run build:rsbuild
+          ls -lh dist-rsbuild
+
+      - name: Test react-dashboard Rspack build
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: |
+          node --run build:rspack
+          ls -lh dist-rspack
+
+      - name: Test react-dashboard esbuild build
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: |
+          node --run build:esbuild
+          ls -lh dist-esbuild
+
+      - name: Test react-dashboard Parcel build
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: |
+          node --run build:parcel
+          ls -lh dist-parcel
+
+      - name: Test react-dashboard Bun build
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: |
+          node --run build:bun
+          ls -lh dist-bun
+
+      - name: Run react-dashboard benchmark
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        run: node bench.mjs --app apps/react-dashboard > benchmark-react-dashboard-output.txt
+
       - name: Upload benchmark results
         if: needs.detect-changes.outputs.readme-only != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-${{ matrix.os }}
-          path: benchmark-output.txt
+          path: |
+            benchmark-output.txt
+            benchmark-react-dashboard-output.txt
 
   update-readme:
     needs: [detect-changes, benchmark]

@@ -1,0 +1,33 @@
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  background: white;
+}
+.table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.table caption {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 650;
+}
+.table thead {
+  background: var(--slate-50);
+  color: var(--slate-700);
+}
+.table td,
+.table th {
+  padding: 10px 16px;
+  border-top: 1px solid var(--slate-200);
+  white-space: nowrap;
+}
+.table tbody th {
+  font-weight: 550;
+}
+.table tbody tr:hover {
+  background: var(--indigo-50);
+}

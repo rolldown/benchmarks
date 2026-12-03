@@ -1,0 +1,30 @@
+.queue {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.queue section {
+  border-radius: 8px;
+  min-height: 84px;
+  padding: 10px;
+  background: var(--slate-100);
+}
+.queue h2 {
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.ticket {
+  display: grid;
+  gap: 6px;
+  background: white;
+  border-radius: 5px;
+  margin-top: 6px;
+  padding: 8px;
+}
+.ticket button {
+  width: fit-content;
+  color: var(--indigo-700);
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}

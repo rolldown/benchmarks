@@ -9,14 +9,21 @@
   - `apps/10000`: 19014 modules(10000 JSX components + 9014 JS modules in node_modules)
 - The original esbuild `three10x` benchmark
 - `rome` based on https://github.com/rome/tools/tree/archived-js, total 1195 typescript file
+- Forked from [rstackjs/build-tools-performance](https://github.com/rstackjs/build-tools-performance) (`cases/react-dashboard`, MIT):
+  - `apps/react-dashboard`: A synthetic enterprise operations dashboard with 60 lazy routes, ~24k generated TSX/TS modules, CSS Modules, and 37 common libraries (React, TanStack Router, Zod, Recharts, etc.).
 
 ## Configuration
 
-All tools are configured to use a minimal configuration that:
+All tools are configured to use a minimal configuration (as close to default settings as possible) that:
 * enables production mode
     * enables minification
     * enables sourcemaps
 * disables gzip
+* includes process startup time (this advantages fully native tools, reflecting real-world CLI usage)
+
+Notes on `apps/react-dashboard`:
+* Plain `rolldown` CLI is omitted because Rolldown does not bundle CSS Modules or emit static assets; `vite` benchmarks Rolldown with CSS Modules and asset handling enabled, with `experimental: { lazyBarrel: true }` (matching Parcel and Rspack's default barrel optimization).
+* All tools bundle the same `./src/index.tsx` entry with code splitting enabled for the 60 lazy routes.
 
 ## How to run
 
@@ -91,3 +98,8 @@ Due to different native languages and architectural differences, the results may
 
 
 <!-- BENCHMARK_END -->
+
+### Benchmark Results for `apps/react-dashboard`
+
+<!-- REACT_DASHBOARD_BENCHMARK_START -->
+<!-- REACT_DASHBOARD_BENCHMARK_END -->

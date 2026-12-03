@@ -1,0 +1,36 @@
+.history {
+  padding: 16px 20px;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  background: white;
+}
+.history h3 {
+  margin-bottom: 12px;
+  font-weight: 650;
+}
+.history li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(55px, auto) 1fr;
+  gap: 14px;
+  border-left: 2px solid var(--indigo-100);
+  padding: 0 0 14px 16px;
+}
+.history li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.history li::before {
+  content: '';
+  position: absolute;
+  top: 0.4em;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--indigo-500);
+}
+.history strong {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
