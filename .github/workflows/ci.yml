@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - README.md
   pull_request:
     types: [opened, synchronize]
 
@@ -13,24 +15,58 @@ concurrency:
   cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 jobs:
+  detect-changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      readme-only: ${{ steps.files.outputs.readme-only }}
+    steps:
+      - name: Check for a README-only change
+        id: files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_OWNER: ${{ github.event.pull_request.head.repo.owner.login }}
+        run: |
+          if ! readme_only=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_OWNER:$HEAD_SHA?per_page=1" \
+            --jq '.files | length == 1 and .[0].filename == "README.md" and .[0].previous_filename == null'); then
+            echo "::warning::Could not determine the changed files. Running the full benchmark suite."
+            readme_only=false
+          fi
+          echo "readme-only=$readme_only" >> "$GITHUB_OUTPUT"
+
   benchmark:
+    name: benchmark (${{ matrix.os }})
+    needs: detect-changes
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ needs.detect-changes.outputs.readme-only == 'true' && 'ubuntu-latest' || matrix.os }}
     defaults:
       run:
         shell: bash
 
     steps:
+      - name: Confirm README-only change
+        if: needs.detect-changes.outputs.readme-only == 'true'
+        run: echo "Skipping benchmarks for a README-only change."
+
       - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
+        if: needs.detect-changes.outputs.readme-only != 'true'
 
       - name: Collect system information
+        if: needs.detect-changes.outputs.readme-only != 'true'
         uses: kenchan0130/actions-system-info@ceae9371bdbf9ff80acc78f28f7824a39c9648b3 # v1.5.0
         id: system-info
 
       - name: Print system information
+        if: needs.detect-changes.outputs.readme-only != 'true'
         run: |
           echo "::group::System Information"
           echo "CPU Core: ${{ steps.system-info.outputs.cpu-core }}"
@@ -45,67 +81,80 @@ jobs:
           echo "::endgroup::"
 
       - uses: oxc-project/setup-node@f46a72f95efdc55273fcd042d61c84e723b2892c # v1.4.1
+        if: needs.detect-changes.outputs.readme-only != 'true'
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        if: needs.detect-changes.outputs.readme-only != 'true'
 
       - name: Install hyperfine
+        if: needs.detect-changes.outputs.readme-only != 'true'
         uses: taiki-e/install-action@f7e5d7c961414b23f5b25b2da9294395d08513ad # v2.87.26
         with:
           tool: hyperfine
 
       - name: Test Vite build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:vite
           ls -lh dist-vite
 
       - name: Test Rsbuild build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:rsbuild
           ls -lh dist-rsbuild
 
       - name: Test Rspack build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:rspack
           ls -lh dist-rspack
 
       - name: Test Rolldown build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:rolldown
           ls -lh dist-rolldown
 
       - name: Test esbuild build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:esbuild
           ls -lh dist-esbuild
 
       - name: Test Parcel build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:parcel
           ls -lh dist-parcel
 
       - name: Test Bun build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:bun
           ls -lh dist-bun
 
       - name: Run benchmark
+        if: needs.detect-changes.outputs.readme-only != 'true'
         run: node bench.mjs --app apps/10000 > benchmark-output.txt
 
       - name: Upload benchmark results
+        if: needs.detect-changes.outputs.readme-only != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-${{ matrix.os }}
           path: benchmark-output.txt
 
   update-readme:
-    needs: benchmark
+    needs: [detect-changes, benchmark]
+    if: ${{ !cancelled() && needs.benchmark.result == 'success' && needs.detect-changes.outputs.readme-only != 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -126,6 +175,21 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
 
+      - name: Check benchmark source on main
+        id: readme-source
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        shell: bash
+        run: |
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          if git diff --quiet HEAD origin/main -- . ':(exclude)README.md'; then
+            # An earlier README update can merge while benchmarks are running.
+            git switch --force-create main origin/main
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping README publication because files on main have changed."
+          fi
+
       - name: Update README
         run: node scripts/update-readme.mjs
 
@@ -138,40 +202,74 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
-      - name: Commit generated README
-        uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
-        id: readme-commit
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        with:
-          commit_message: |-
-            chore: update benchmark results in README [skip ci]
-
-            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          file_pattern: README.md
-          skip_fetch: true
-          skip_checkout: true
-          skip_push: true
+      - name: Check for README changes
+        id: readme-changes
+        if: steps.readme-source.outputs.current == 'true'
+        shell: bash
+        run: |
+          if ! git diff --quiet -- README.md; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Create README publishing token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: readme-token
-        if: steps.readme-commit.outputs.changes_detected == 'true'
+        if: steps.readme-changes.outputs.publish == 'true'
         continue-on-error: true
         with:
           client-id: Iv23li5QsnVe8rZgmFqf # rolldown-guard
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: write
 
-      - name: Publish README
-        if: steps.readme-commit.outputs.changes_detected == 'true'
+      - name: Open or update README pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        id: readme-pr
+        if: steps.readme-token.outcome == 'success'
+        continue-on-error: true
+        with:
+          token: ${{ steps.readme-token.outputs.token }}
+          base: main
+          branch: automation/benchmark-readme
+          add-paths: README.md
+          sign-commits: true
+          commit-message: 'docs: update benchmark results in README'
+          title: 'docs: update benchmark results in README'
+          body: |
+            Generated from [this benchmark run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) at commit `${{ github.sha }}`.
+
+      - name: Enable README pull request auto-merge
+        if: steps.readme-pr.outcome == 'success' && steps.readme-pr.outputs.pull-request-number != ''
         shell: bash
         env:
           GH_TOKEN: ${{ steps.readme-token.outputs.token }}
-          GIT_TERMINAL_PROMPT: '0'
-          README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
+          README_PR_URL: ${{ steps.readme-pr.outputs.pull-request-url }}
+          README_PR_HEAD: ${{ steps.readme-pr.outputs.pull-request-head-sha }}
         run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::Could not create a rolldown-guard token. Download the generated README at $README_ARTIFACT_URL"
-          elif ! git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
-            echo "::warning::The README push failed. Download the generated README at $README_ARTIFACT_URL"
-          fi
+          for delay in 2 4 0; do
+            # Recheck the benchmark inputs before requesting a merge.
+            if ! git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main; then
+              echo "::warning::Could not verify the benchmark source on main. Review $README_PR_URL"
+              exit 0
+            fi
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- . ':(exclude)README.md'; then
+              echo "::notice::Benchmark inputs on main have changed. A newer run can update $README_PR_URL"
+              exit 0
+            fi
+            if gh pr merge "$README_PR_URL" --squash --auto --match-head-commit "$README_PR_HEAD" ||
+              [ "$(gh pr view "$README_PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')" = 'true' ]; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::warning::Could not enable auto-merge for $README_PR_URL"
+
+      - name: Report README publication failure
+        if: >-
+          steps.readme-source.outcome == 'failure' ||
+          steps.readme-token.outcome == 'failure' ||
+          steps.readme-pr.outcome == 'failure'
+        shell: bash
+        env:
+          README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
+        run: echo "::warning::Could not publish the README. Download it at $README_ARTIFACT_URL"
