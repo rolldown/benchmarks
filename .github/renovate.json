@@ -6,6 +6,7 @@
   "automergeType": "pr",
   "automergeSchedule": ["at any time"],
   "updateNotScheduled": false,
+  "updatePinnedDependencies": true,
   "postUpdateOptions": ["pnpmDedupe"],
   "packageRules": [
     {
@@ -18,6 +19,13 @@
       "matchManagers": ["npm"],
       "schedule": ["before 11am"],
       "matchDepTypes": ["devDependencies"]
+    },
+    {
+      "description": "Keep patched parcel alpha out of the auto-merged bundlers group.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["parcel"],
+      "groupName": "parcel",
+      "automerge": false
     },
     {
       "groupName": "npm packages",
