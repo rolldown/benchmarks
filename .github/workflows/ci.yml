@@ -15,24 +15,57 @@ concurrency:
   cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 jobs:
+  detect-changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      readme-only: ${{ steps.files.outputs.readme-only }}
+    steps:
+      - name: Check for a README-only change
+        id: files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ! readme_only=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA?per_page=1" \
+            --jq '.files | length == 1 and .[0].filename == "README.md" and .[0].previous_filename == null'); then
+            echo "::warning::Could not determine the changed files. Running the full benchmark suite."
+            readme_only=false
+          fi
+          echo "readme-only=$readme_only" >> "$GITHUB_OUTPUT"
+
   benchmark:
+    name: benchmark (${{ matrix.os }})
+    needs: detect-changes
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ needs.detect-changes.outputs.readme-only == 'true' && 'ubuntu-latest' || matrix.os }}
     defaults:
       run:
         shell: bash
 
     steps:
+      - name: Confirm README-only change
+        if: needs.detect-changes.outputs.readme-only == 'true'
+        run: echo "Skipping benchmarks for a README-only change."
+
       - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
+        if: needs.detect-changes.outputs.readme-only != 'true'
 
       - name: Collect system information
+        if: needs.detect-changes.outputs.readme-only != 'true'
         uses: kenchan0130/actions-system-info@ceae9371bdbf9ff80acc78f28f7824a39c9648b3 # v1.5.0
         id: system-info
 
       - name: Print system information
+        if: needs.detect-changes.outputs.readme-only != 'true'
         run: |
           echo "::group::System Information"
           echo "CPU Core: ${{ steps.system-info.outputs.cpu-core }}"
@@ -47,67 +80,80 @@ jobs:
           echo "::endgroup::"
 
       - uses: oxc-project/setup-node@f46a72f95efdc55273fcd042d61c84e723b2892c # v1.4.1
+        if: needs.detect-changes.outputs.readme-only != 'true'
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        if: needs.detect-changes.outputs.readme-only != 'true'
 
       - name: Install hyperfine
+        if: needs.detect-changes.outputs.readme-only != 'true'
         uses: taiki-e/install-action@f7e5d7c961414b23f5b25b2da9294395d08513ad # v2.87.26
         with:
           tool: hyperfine
 
       - name: Test Vite build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:vite
           ls -lh dist-vite
 
       - name: Test Rsbuild build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:rsbuild
           ls -lh dist-rsbuild
 
       - name: Test Rspack build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:rspack
           ls -lh dist-rspack
 
       - name: Test Rolldown build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:rolldown
           ls -lh dist-rolldown
 
       - name: Test esbuild build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:esbuild
           ls -lh dist-esbuild
 
       - name: Test Parcel build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:parcel
           ls -lh dist-parcel
 
       - name: Test Bun build
+        if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/10000
         run: |
           node --run build:bun
           ls -lh dist-bun
 
       - name: Run benchmark
+        if: needs.detect-changes.outputs.readme-only != 'true'
         run: node bench.mjs --app apps/10000 > benchmark-output.txt
 
       - name: Upload benchmark results
+        if: needs.detect-changes.outputs.readme-only != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-${{ matrix.os }}
           path: benchmark-output.txt
 
   update-readme:
-    needs: benchmark
+    needs: [detect-changes, benchmark]
+    if: ${{ !cancelled() && needs.benchmark.result == 'success' && needs.detect-changes.outputs.readme-only != 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
