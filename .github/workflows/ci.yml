@@ -152,16 +152,26 @@ jobs:
           skip_checkout: true
           skip_push: true
 
+      - name: Create README publishing token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: readme-token
+        if: steps.readme-commit.outputs.changes_detected == 'true'
+        continue-on-error: true
+        with:
+          client-id: Iv23li5QsnVe8rZgmFqf # rolldown-guard
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Publish README
         if: steps.readme-commit.outputs.changes_detected == 'true'
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.TOKEN }}
+          GH_TOKEN: ${{ steps.readme-token.outputs.token }}
           GIT_TERMINAL_PROMPT: '0'
           README_ARTIFACT_URL: ${{ steps.readme-artifact.outputs.artifact-url }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::The TOKEN secret is unavailable. Download the generated README at $README_ARTIFACT_URL"
+            echo "::warning::Could not create a rolldown-guard token. Download the generated README at $README_ARTIFACT_URL"
           elif ! git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main; then
             echo "::warning::The README push failed. Download the generated README at $README_ARTIFACT_URL"
           fi
