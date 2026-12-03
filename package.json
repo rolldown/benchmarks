@@ -20,8 +20,26 @@
 		"esbuild": "0.28.2",
 		"glob": "13.0.6",
 		"parcel": "3.0.0-alpha.5",
-		"rolldown": "1.4.0",
+		"rolldown": "https://pkg.pr.new/rolldown/rolldown@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
 		"terser-webpack-plugin": "5.6.1",
 		"vite": "8.4.1"
+	},
+	"optionalDependencies": {
+		"@rolldown/binding-android-arm-eabi": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm-eabi@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-android-arm64": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-android-arm64@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-darwin-arm64": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-arm64@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-darwin-x64": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-darwin-x64@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-freebsd-x64": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-freebsd-x64@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-linux-arm-gnueabihf": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm-gnueabihf@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-linux-arm64-gnu": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-gnu@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-linux-arm64-musl": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-arm64-musl@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-linux-ppc64-gnu": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-ppc64-gnu@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-linux-s390x-gnu": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-s390x-gnu@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-linux-x64-gnu": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-gnu@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-linux-x64-musl": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-linux-x64-musl@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-openharmony-arm64": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-openharmony-arm64@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-wasm32-wasi": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-wasm32-wasi@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-win32-arm64-msvc": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-arm64-msvc@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9",
+		"@rolldown/binding-win32-x64-msvc": "https://pkg.pr.new/rolldown/rolldown/@rolldown/binding-win32-x64-msvc@3c9179cfaf560a9ea35d4e7c853dade9fdaf27d9"
 	}
 }
