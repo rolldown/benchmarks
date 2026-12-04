@@ -47,6 +47,8 @@ Due to different native languages and architectural differences, the results may
 
 - Results are automatically updated via GitHub Actions CI running on Ubuntu, macOS, and Windows runners whenever a tool is updated.
 
+- Rollup is skipped in CI runs due to long build times, but its configs and `build:rollup` scripts remain available in each app to run locally.
+
 ### Benchmark Results for `apps/10000`
 
 <!-- BENCHMARK_START -->
