@@ -143,7 +143,7 @@ jobs:
 
       - name: Run benchmark
         if: needs.detect-changes.outputs.readme-only != 'true'
-        run: node bench.mjs --app apps/10000 > benchmark-output.txt
+        run: node bench.mjs --app apps/10000 --exclude rollup > benchmark-output.txt
 
       - name: Upload benchmark results
         if: needs.detect-changes.outputs.readme-only != 'true'
