@@ -8,6 +8,7 @@
     "build:rsbuild": "rsbuild build",
     "build:rolldown": "rolldown build --config rolldown.config.mjs",
     "build:rspack": "rspack build --config rspack.config.mjs",
+    "build:rollup": "rollup --config rollup.config.mjs",
     "build:esbuild": "esbuild ./src/index.jsx --bundle --outdir=dist-esbuild --minify --sourcemap --legal-comments=none",
     "build:parcel": "parcel build ./src/index.jsx --dist-dir dist-parcel",
     "build:bun": "bun build --outdir=dist-bun --production --sourcemap ./src/index.jsx "

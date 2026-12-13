@@ -12,6 +12,10 @@ const { values } = parseArgs({
       type: 'string',
       default: 'apps/10000',
     },
+    exclude: {
+      type: 'string',
+      multiple: true,
+    },
     json: {
       type: 'string',
     },
@@ -29,11 +33,13 @@ if (values.help) {
 Options:
   --app APP        App directory to benchmark (default: apps/10000)
                    Available: apps/1000, apps/3000, apps/5000, apps/10000, apps/react-dashboard, apps/rome, apps/three10x
+  --exclude TOOLS  Exclude comma-separated tools (can be repeated)
   --json FILE      Export results to JSON file
   -h, --help       Show this help message
 
 Example:
   node bench.mjs --app apps/5000
+  node bench.mjs --exclude rollup
   node bench.mjs --json results.json`);
   process.exit(0);
 }
@@ -77,19 +83,34 @@ const toolDisplayNames = {
   'vite': 'vite',
   'rsbuild': 'rsbuild',
   'rspack': 'rspack',
+  'rollup': 'rollup',
   'rolldown': 'rolldown',
   'esbuild': 'esbuild',
   'parcel': 'parcel',
   'bun': 'bun'
 };
+const excludedTools = new Set(
+  (values.exclude || [])
+    .flatMap(value => value.split(','))
+    .map(tool => tool.trim())
+    .filter(Boolean)
+);
+const unknownExcludedTools = [...excludedTools].filter(tool => !Object.hasOwn(toolDisplayNames, tool));
+if (unknownExcludedTools.length > 0) {
+  console.error(`Error: Unknown tool(s) in --exclude: ${unknownExcludedTools.join(', ')}`);
+  console.error(`Available tools: ${Object.keys(toolDisplayNames).join(', ')}`);
+  process.exit(1);
+}
 const { scripts = {} } = JSON.parse(readFileSync(join(app, 'package.json'), 'utf-8'));
+const tools = Object.keys(toolDisplayNames).filter(
+  tool => Object.hasOwn(scripts, `build:${tool}`) && !excludedTools.has(tool)
+);
+if (tools.length === 0) {
+  console.error(`Error: App directory '${app}' has no benchmark build scripts to run`);
+  process.exit(1);
+}
 if (Object.hasOwn(scripts, 'generate')) {
   execSync('node --run generate', { stdio: ['ignore', 'ignore', 'inherit'], cwd: app });
-}
-const tools = Object.keys(toolDisplayNames).filter(tool => Object.hasOwn(scripts, `build:${tool}`));
-if (tools.length === 0) {
-  console.error(`Error: App directory '${app}' has no benchmark build scripts`);
-  process.exit(1);
 }
 for (const tool of tools) {
   rmSync(join(app, `dist-${tool}`), { recursive: true, force: true });
@@ -115,8 +136,8 @@ const benchmarkJson = JSON.parse(readFileSync(join(app, tempJsonFile), 'utf-8'))
 // Get file sizes
 const fileSizes = getFileSizes(app, tools);
 
-// Get tool versions from package.json
-const toolVersions = getToolVersions();
+// Get tool versions
+const toolVersions = getToolVersions(tools);
 
 // Create reverse mapping from display names to internal tool names
 const displayNameToTool = Object.entries(toolDisplayNames).reduce((acc, [tool, displayName]) => {
@@ -182,12 +203,13 @@ if (jsonOutput) {
   writeFileSync(jsonOutput, JSON.stringify(output, null, 2));
 }
 
-function getToolVersions() {
+function getToolVersions(tools) {
   // Map tool names to their version commands
   const toolCommandMap = {
     'vite': 'pnpm vite --version',
     'rsbuild': 'pnpm rsbuild --version',
     'rspack': 'pnpm rspack --version',
+    'rollup': 'pnpm rollup --version',
     'rolldown': 'pnpm rolldown --version',
     'esbuild': 'pnpm esbuild --version',
     'parcel': 'pnpm parcel --version',
@@ -195,7 +217,9 @@ function getToolVersions() {
   };
 
   const versions = {};
-  for (const [tool, command] of Object.entries(toolCommandMap)) {
+  for (const tool of tools) {
+    const command = toolCommandMap[tool];
+    if (!command) continue;
     try {
       const output = execSync(command, {
         encoding: 'utf-8',

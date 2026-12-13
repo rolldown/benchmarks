@@ -54,47 +54,49 @@ Due to different native languages and architectural differences, the results may
 
 - Results are automatically updated via GitHub Actions CI running on Ubuntu, macOS, and Windows runners whenever a tool is updated.
 
+- Rollup is skipped in CI runs due to long build times, but its configs and `build:rollup` scripts remain available in each app to run locally.
+
 ### Benchmark Results for `apps/10000`
 
 <!-- BENCHMARK_START -->
 
-### Ubuntu Latest (updated 2026-12-03)
+### Ubuntu Latest (updated 2026-12-06)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |        937.42 ±  18.63 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
-| parcel   | 3.0.0-alpha.5 |       1171.40 ±  72.39 ms | 1.2x       | 6.07 MB | 42 B      | 16.13 MB   |
-| rolldown | 1.4.0         |       1841.59 ±  30.54 ms | 2.0x       | 5.00 MB | not found | 13.60 MB   |
-| vite     | 8.4.1         |       2252.88 ±  25.56 ms | 2.4x       | 4.98 MB | not found | 13.77 MB   |
-| esbuild  | 0.28.2        |       2442.51 ±  75.88 ms | 2.6x       | 5.68 MB | 38 B      | 14.26 MB   |
-| rspack   | 2.3.5         |       3983.99 ±  77.68 ms | 4.2x       | 4.95 MB | not found | 12.24 MB   |
-| rsbuild  | 2.3.7         |       4329.07 ±  55.48 ms | 4.6x       | 4.95 MB | not found | 12.08 MB   |
+| bun      | 1.4.5         |        911.80 ±  28.81 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
+| parcel   | 3.0.0-alpha.5 |       1133.66 ±  61.81 ms | 1.2x       | 6.07 MB | 42 B      | 16.13 MB   |
+| rolldown | 1.4.0         |       1788.42 ±  55.34 ms | 2.0x       | 5.00 MB | not found | 13.60 MB   |
+| vite     | 8.4.1         |       2093.59 ±  45.49 ms | 2.3x       | 4.98 MB | not found | 13.77 MB   |
+| esbuild  | 0.28.2        |       2308.14 ± 110.53 ms | 2.5x       | 5.68 MB | 38 B      | 14.26 MB   |
+| rspack   | 2.3.5         |       3531.69 ±  77.05 ms | 3.9x       | 4.95 MB | not found | 12.24 MB   |
+| rsbuild  | 2.3.7         |       3806.89 ±  48.85 ms | 4.2x       | 4.95 MB | not found | 12.08 MB   |
 
 
-### macOS Latest (updated 2026-12-03)
-
-| Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
-| -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |        796.77 ± 158.14 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
-| parcel   | 3.0.0-alpha.5 |       1259.51 ± 272.38 ms | 1.6x       | 6.07 MB | 42 B      | 16.13 MB   |
-| rolldown | 1.4.0         |       2132.28 ± 299.85 ms | 2.7x       | 5.00 MB | not found | 13.60 MB   |
-| esbuild  | 0.28.2        |       2458.26 ± 368.74 ms | 3.1x       | 5.68 MB | 38 B      | 14.26 MB   |
-| vite     | 8.4.1         |       2564.09 ± 311.21 ms | 3.2x       | 4.98 MB | not found | 13.77 MB   |
-| rspack   | 2.3.5         |       3199.83 ± 630.14 ms | 4.0x       | 4.95 MB | not found | 12.24 MB   |
-| rsbuild  | 2.3.7         |      4259.10 ± 1297.46 ms | 5.3x       | 4.95 MB | not found | 12.08 MB   |
-
-
-### Windows Latest (updated 2026-12-03)
+### macOS Latest (updated 2026-12-06)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |       2138.34 ±  76.47 ms | 1.0x       | 4.95 MB | not found | 12.82 MB   |
-| parcel   | 3.0.0-alpha.5 |       2677.19 ±  77.48 ms | 1.3x       | 6.07 MB | 42 B      | 16.68 MB   |
-| rolldown | 1.4.0         |       3610.03 ± 350.06 ms | 1.7x       | 5.00 MB | not found | 14.02 MB   |
-| vite     | 8.4.1         |       3854.03 ±  39.21 ms | 1.8x       | 4.98 MB | not found | 14.19 MB   |
-| esbuild  | 0.28.2        |       4124.59 ± 377.51 ms | 1.9x       | 5.68 MB | 38 B      | 14.68 MB   |
-| rspack   | 2.3.5         |       5442.33 ±  93.87 ms | 2.5x       | 4.95 MB | not found | 12.66 MB   |
-| rsbuild  | 2.3.7         |       5884.21 ±  40.29 ms | 2.8x       | 4.95 MB | not found | 12.50 MB   |
+| bun      | 1.4.5         |       1099.16 ± 134.39 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
+| parcel   | 3.0.0-alpha.5 |       1642.40 ± 257.17 ms | 1.5x       | 6.07 MB | 42 B      | 16.13 MB   |
+| vite     | 8.4.1         |      2624.13 ± 1164.83 ms | 2.4x       | 4.98 MB | not found | 13.77 MB   |
+| rolldown | 1.4.0         |       2696.61 ± 657.44 ms | 2.5x       | 5.00 MB | not found | 13.60 MB   |
+| esbuild  | 0.28.2        |       3305.59 ± 448.41 ms | 3.0x       | 5.68 MB | 38 B      | 14.26 MB   |
+| rspack   | 2.3.5         |      5112.93 ± 1137.87 ms | 4.7x       | 4.95 MB | not found | 12.24 MB   |
+| rsbuild  | 2.3.7         |      6162.23 ± 1128.29 ms | 5.6x       | 4.95 MB | not found | 12.08 MB   |
+
+
+### Windows Latest (updated 2026-12-06)
+
+| Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
+| -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
+| bun      | 1.4.5         |       1214.13 ±  74.99 ms | 1.0x       | 4.95 MB | not found | 12.82 MB   |
+| parcel   | 3.0.0-alpha.5 |       1310.19 ±  56.57 ms | 1.1x       | 6.07 MB | 42 B      | 16.68 MB   |
+| rolldown | 1.4.0         |       1847.70 ±  51.66 ms | 1.5x       | 5.00 MB | not found | 14.02 MB   |
+| esbuild  | 0.28.2        |       2079.63 ±  39.05 ms | 1.7x       | 5.68 MB | 38 B      | 14.68 MB   |
+| vite     | 8.4.1         |       2210.68 ±  53.25 ms | 1.8x       | 4.98 MB | not found | 14.19 MB   |
+| rspack   | 2.3.5         |       3347.28 ±  79.65 ms | 2.8x       | 4.95 MB | not found | 12.66 MB   |
+| rsbuild  | 2.3.7         |       3834.51 ± 115.14 ms | 3.2x       | 4.95 MB | not found | 12.50 MB   |
 
 
 <!-- BENCHMARK_END -->
