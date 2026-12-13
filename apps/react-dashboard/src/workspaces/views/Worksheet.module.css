@@ -1,0 +1,35 @@
+.sheet {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--indigo-100);
+  background: white;
+}
+.sheet label,
+.sheet strong {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.sheet label span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.sheet input {
+  width: 11ch;
+  border: 1px solid var(--slate-300);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.sheet output {
+  display: block;
+  color: var(--indigo-700);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

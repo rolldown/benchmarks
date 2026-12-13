@@ -1,0 +1,28 @@
+.planner {
+  border-radius: 12px;
+  background: var(--indigo-50);
+  padding: 12px;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.toolbar span {
+  font-size: 0.85rem;
+  color: var(--slate-700);
+}
+.toolbar button {
+  padding: 6px 10px;
+  border: 1px solid var(--slate-300);
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+.toolbar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

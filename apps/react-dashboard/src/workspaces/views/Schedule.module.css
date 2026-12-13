@@ -1,0 +1,32 @@
+.schedule {
+  padding: 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  background: white;
+}
+.schedule h3 {
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 115px), 1fr));
+}
+.days section {
+  min-height: 90px;
+  border: 1px solid var(--slate-100);
+  padding: 7px;
+}
+.days h4 {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--slate-700);
+}
+.days li {
+  margin-top: 6px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border-left: 3px solid var(--indigo-500);
+  background: var(--indigo-50);
+  font-size: 0.85rem;
+}

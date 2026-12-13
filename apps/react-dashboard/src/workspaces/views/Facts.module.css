@@ -1,0 +1,24 @@
+.summary {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--indigo-50);
+}
+.summary h3 {
+  font-weight: 650;
+  color: var(--slate-900);
+}
+.summary dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  margin-top: 10px;
+  gap: 12px;
+}
+.summary dt {
+  font-size: 0.82rem;
+  color: var(--slate-700);
+}
+.summary dd {
+  font-size: 1.05rem;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}

@@ -15,6 +15,7 @@ patchedDependencies:
 
 allowBuilds:
   '@swc/core': false
+  esbuild: false
 
 # @rollup/plugin-typescript requires the JS compiler API removed in TypeScript 7.
 overrides:

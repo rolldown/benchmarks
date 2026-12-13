@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync, statSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, statSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -32,7 +32,7 @@ if (values.help) {
 
 Options:
   --app APP        App directory to benchmark (default: apps/10000)
-                   Available: apps/1000, apps/3000, apps/5000, apps/10000, apps/rome, apps/three10x
+                   Available: apps/1000, apps/3000, apps/5000, apps/10000, apps/react-dashboard, apps/rome, apps/three10x
   --exclude TOOLS  Exclude comma-separated tools (can be repeated)
   --json FILE      Export results to JSON file
   -h, --help       Show this help message
@@ -108,6 +108,12 @@ const tools = Object.keys(toolDisplayNames).filter(
 if (tools.length === 0) {
   console.error(`Error: App directory '${app}' has no benchmark build scripts to run`);
   process.exit(1);
+}
+if (Object.hasOwn(scripts, 'generate')) {
+  execSync('node --run generate', { stdio: ['ignore', 'ignore', 'inherit'], cwd: app });
+}
+for (const tool of tools) {
+  rmSync(join(app, `dist-${tool}`), { recursive: true, force: true });
 }
 const tempJsonFile = '.bench-temp.json';
 

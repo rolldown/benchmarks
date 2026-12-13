@@ -1,0 +1,32 @@
+.scroll {
+  overflow-x: auto;
+}
+.matrix {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--slate-200);
+}
+.matrix caption {
+  text-align: left;
+  padding: 8px 0;
+  font-weight: 650;
+}
+.matrix thead {
+  background: var(--slate-100);
+}
+.matrix th,
+.matrix td {
+  padding: 9px;
+  border-bottom: 1px solid var(--slate-200);
+}
+.matrix th:first-child {
+  text-align: left;
+}
+.matrix td {
+  text-align: center;
+}
+.matrix input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--indigo-600);
+}

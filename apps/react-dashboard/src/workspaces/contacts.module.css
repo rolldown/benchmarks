@@ -1,0 +1,35 @@
+.directory {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+}
+.directory label {
+  display: grid;
+  gap: 4px;
+  max-width: 32ch;
+  font-weight: 600;
+}
+.directory input {
+  border: 1px solid var(--slate-300);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.directory ul {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 10px;
+}
+.directory li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px;
+  background: var(--slate-50);
+  border-radius: 8px;
+}
+.directory a {
+  text-decoration: underline;
+  color: var(--indigo-700);
+}
