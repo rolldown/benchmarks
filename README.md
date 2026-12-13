@@ -60,43 +60,43 @@ Due to different native languages and architectural differences, the results may
 
 <!-- BENCHMARK_START -->
 
-### Ubuntu Latest (updated 2026-12-06)
+### Ubuntu Latest (updated 2026-12-13)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |        911.80 ±  28.81 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
-| parcel   | 3.0.0-alpha.5 |       1133.66 ±  61.81 ms | 1.2x       | 6.07 MB | 42 B      | 16.13 MB   |
-| rolldown | 1.4.0         |       1788.42 ±  55.34 ms | 2.0x       | 5.00 MB | not found | 13.60 MB   |
-| vite     | 8.4.1         |       2093.59 ±  45.49 ms | 2.3x       | 4.98 MB | not found | 13.77 MB   |
-| esbuild  | 0.28.2        |       2308.14 ± 110.53 ms | 2.5x       | 5.68 MB | 38 B      | 14.26 MB   |
-| rspack   | 2.3.5         |       3531.69 ±  77.05 ms | 3.9x       | 4.95 MB | not found | 12.24 MB   |
-| rsbuild  | 2.3.7         |       3806.89 ±  48.85 ms | 4.2x       | 4.95 MB | not found | 12.08 MB   |
+| vite     | 8.4.1         |           NaN ±    NaN ms | NaNx       | 4.98 MB | not found | 13.77 MB   |
+| rsbuild  | 2.3.7         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.08 MB   |
+| rspack   | 2.3.5         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.24 MB   |
+| rolldown | 1.4.0         |           NaN ±    NaN ms | NaNx       | 5.00 MB | not found | 13.60 MB   |
+| esbuild  | 0.28.2        |           NaN ±    NaN ms | NaNx       | 5.68 MB | 38 B      | 14.26 MB   |
+| parcel   | 3.0.0-alpha.5 |           NaN ±    NaN ms | NaNx       | 6.07 MB | 42 B      | 16.13 MB   |
+| bun      | 1.4.5         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.39 MB   |
 
 
-### macOS Latest (updated 2026-12-06)
-
-| Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
-| -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |       1099.16 ± 134.39 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
-| parcel   | 3.0.0-alpha.5 |       1642.40 ± 257.17 ms | 1.5x       | 6.07 MB | 42 B      | 16.13 MB   |
-| vite     | 8.4.1         |      2624.13 ± 1164.83 ms | 2.4x       | 4.98 MB | not found | 13.77 MB   |
-| rolldown | 1.4.0         |       2696.61 ± 657.44 ms | 2.5x       | 5.00 MB | not found | 13.60 MB   |
-| esbuild  | 0.28.2        |       3305.59 ± 448.41 ms | 3.0x       | 5.68 MB | 38 B      | 14.26 MB   |
-| rspack   | 2.3.5         |      5112.93 ± 1137.87 ms | 4.7x       | 4.95 MB | not found | 12.24 MB   |
-| rsbuild  | 2.3.7         |      6162.23 ± 1128.29 ms | 5.6x       | 4.95 MB | not found | 12.08 MB   |
-
-
-### Windows Latest (updated 2026-12-06)
+### macOS Latest (updated 2026-12-13)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |       1214.13 ±  74.99 ms | 1.0x       | 4.95 MB | not found | 12.82 MB   |
-| parcel   | 3.0.0-alpha.5 |       1310.19 ±  56.57 ms | 1.1x       | 6.07 MB | 42 B      | 16.68 MB   |
-| rolldown | 1.4.0         |       1847.70 ±  51.66 ms | 1.5x       | 5.00 MB | not found | 14.02 MB   |
-| esbuild  | 0.28.2        |       2079.63 ±  39.05 ms | 1.7x       | 5.68 MB | 38 B      | 14.68 MB   |
-| vite     | 8.4.1         |       2210.68 ±  53.25 ms | 1.8x       | 4.98 MB | not found | 14.19 MB   |
-| rspack   | 2.3.5         |       3347.28 ±  79.65 ms | 2.8x       | 4.95 MB | not found | 12.66 MB   |
-| rsbuild  | 2.3.7         |       3834.51 ± 115.14 ms | 3.2x       | 4.95 MB | not found | 12.50 MB   |
+| vite     | 8.4.1         |           NaN ±    NaN ms | NaNx       | 4.98 MB | not found | 13.77 MB   |
+| rsbuild  | 2.3.7         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.08 MB   |
+| rspack   | 2.3.5         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.24 MB   |
+| rolldown | 1.4.0         |           NaN ±    NaN ms | NaNx       | 5.00 MB | not found | 13.60 MB   |
+| esbuild  | 0.28.2        |           NaN ±    NaN ms | NaNx       | 5.68 MB | 38 B      | 14.26 MB   |
+| parcel   | 3.0.0-alpha.5 |           NaN ±    NaN ms | NaNx       | 6.07 MB | 42 B      | 16.13 MB   |
+| bun      | 1.4.5         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.39 MB   |
+
+
+### Windows Latest (updated 2026-12-13)
+
+| Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
+| -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
+| vite     | 8.4.1         |           NaN ±    NaN ms | NaNx       | 4.98 MB | not found | 14.19 MB   |
+| rsbuild  | 2.3.7         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.50 MB   |
+| rspack   | 2.3.5         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.66 MB   |
+| rolldown | 1.4.0         |           NaN ±    NaN ms | NaNx       | 5.00 MB | not found | 14.02 MB   |
+| esbuild  | 0.28.2        |           NaN ±    NaN ms | NaNx       | 5.68 MB | 38 B      | 14.68 MB   |
+| parcel   | 3.0.0-alpha.5 |           NaN ±    NaN ms | NaNx       | 6.07 MB | 42 B      | 16.68 MB   |
+| bun      | 1.4.5         |           NaN ±    NaN ms | NaNx       | 4.95 MB | not found | 12.82 MB   |
 
 
 <!-- BENCHMARK_END -->
@@ -104,4 +104,41 @@ Due to different native languages and architectural differences, the results may
 ### Benchmark Results for `apps/react-dashboard`
 
 <!-- REACT_DASHBOARD_BENCHMARK_START -->
+
+### Ubuntu Latest (updated 2026-12-13)
+
+| Tool    | Version       | Time (mean ± σ)           | Comparison | JS       | CSS       | Sourcemaps |
+| ------- | ------------- | ------------------------: | ---------- | -------- | --------- | ---------- |
+| vite    | 8.4.1         |           NaN ±    NaN ms | NaNx       | 8.29 MB  | 22.64 KB  | 33.78 MB   |
+| rsbuild | 2.3.7         |           NaN ±    NaN ms | NaNx       | 8.21 MB  | 409.29 KB | 31.78 MB   |
+| rspack  | 2.3.5         |           NaN ±    NaN ms | NaNx       | 7.98 MB  | 365.42 KB | 31.67 MB   |
+| esbuild | 0.28.2        |           NaN ±    NaN ms | NaNx       | 8.99 MB  | 295.74 KB | 34.89 MB   |
+| parcel  | 3.0.0-alpha.5 |           NaN ±    NaN ms | NaNx       | 11.81 MB | 22.86 KB  | 39.52 MB   |
+| bun     | 1.4.5         |           NaN ±    NaN ms | NaNx       | 8.01 MB  | 362.45 KB | 29.37 MB   |
+
+
+### macOS Latest (updated 2026-12-13)
+
+| Tool    | Version       | Time (mean ± σ)           | Comparison | JS       | CSS       | Sourcemaps |
+| ------- | ------------- | ------------------------: | ---------- | -------- | --------- | ---------- |
+| vite    | 8.4.1         |           NaN ±    NaN ms | NaNx       | 8.29 MB  | 22.64 KB  | 33.78 MB   |
+| rsbuild | 2.3.7         |           NaN ±    NaN ms | NaNx       | 8.21 MB  | 409.29 KB | 31.78 MB   |
+| rspack  | 2.3.5         |           NaN ±    NaN ms | NaNx       | 7.98 MB  | 365.42 KB | 31.67 MB   |
+| esbuild | 0.28.2        |           NaN ±    NaN ms | NaNx       | 8.99 MB  | 295.74 KB | 34.89 MB   |
+| parcel  | 3.0.0-alpha.5 |           NaN ±    NaN ms | NaNx       | 11.81 MB | 22.86 KB  | 39.52 MB   |
+| bun     | 1.4.5         |           NaN ±    NaN ms | NaNx       | 8.01 MB  | 362.45 KB | 29.37 MB   |
+
+
+### Windows Latest (updated 2026-12-13)
+
+| Tool    | Version       | Time (mean ± σ)           | Comparison | JS       | CSS       | Sourcemaps |
+| ------- | ------------- | ------------------------: | ---------- | -------- | --------- | ---------- |
+| vite    | 8.4.1         |           NaN ±    NaN ms | NaNx       | 8.29 MB  | 22.70 KB  | 33.77 MB   |
+| rsbuild | 2.3.7         |           NaN ±    NaN ms | NaNx       | 8.21 MB  | 409.29 KB | 31.84 MB   |
+| rspack  | 2.3.5         |           NaN ±    NaN ms | NaNx       | 7.98 MB  | 365.42 KB | 31.74 MB   |
+| esbuild | 0.28.2        |           NaN ±    NaN ms | NaNx       | 8.99 MB  | 295.74 KB | 34.94 MB   |
+| parcel  | 3.0.0-alpha.5 |           NaN ±    NaN ms | NaNx       | 11.81 MB | 22.86 KB  | 39.66 MB   |
+| bun     | 1.4.5         |           NaN ±    NaN ms | NaNx       | 8.01 MB  | 362.45 KB | 29.36 MB   |
+
+
 <!-- REACT_DASHBOARD_BENCHMARK_END -->
