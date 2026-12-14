@@ -171,6 +171,13 @@ jobs:
           node --run build:rspack
           ls -lh dist-rspack
 
+      - name: Test react-dashboard Rolldown build
+        if: needs.detect-changes.outputs.readme-only != 'true'
+        working-directory: apps/react-dashboard
+        run: |
+          node --run build:rolldown
+          ls -lh dist-rolldown
+
       - name: Test react-dashboard esbuild build
         if: needs.detect-changes.outputs.readme-only != 'true'
         working-directory: apps/react-dashboard

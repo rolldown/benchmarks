@@ -57,6 +57,9 @@ importers:
       glob:
         specifier: 13.0.6
         version: 13.0.6
+      lightningcss:
+        specifier: 1.33.0
+        version: 1.33.0
       parcel:
         specifier: 3.0.0-alpha.5
         version: 3.0.0-alpha.5(patch_hash=03f763f3b4a4b438a6a017a6f2565f3677fc7a04c589691f5431ca1d24d15b76)

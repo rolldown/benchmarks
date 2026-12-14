@@ -26,4 +26,4 @@ node generate.mjs --force
 - Generates over 24,000 reachable application modules before timing; dependencies, declarations, CSS, and assets are excluded from this count. Edit `workload.mjs` or `generate.mjs` to change its size.
 - Uses CSS Modules, global CSS, SVG assets, and 60 dynamic `import()` lazy routes.
 - All tools build the same `./src/index.tsx` entry in production mode with minification, code splitting, and source maps enabled (gzip disabled).
-- Plain `rolldown` CLI is omitted here because Rolldown does not bundle CSS Modules or emit static assets; `vite` benchmarks Rolldown with CSS Modules and asset handling enabled (along with `experimental: { lazyBarrel: true }`, matching Parcel and Rspack's default barrel optimization).
+- Standalone `rolldown` compiles CSS Modules and global CSS with Lightning CSS into one stylesheet (linked from an emitted `index.html`) and emits SVG assets with Rolldown's `asset` module type; both `rolldown` and `vite` enable `experimental: { lazyBarrel: true }` (matching Parcel and Rspack's default barrel optimization).
