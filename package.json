@@ -23,6 +23,7 @@
 		"@rspack/core": "2.3.5",
 		"esbuild": "0.28.2",
 		"glob": "13.0.6",
+		"lightningcss": "1.33.0",
 		"parcel": "3.0.0-alpha.5",
 		"rolldown": "1.4.0",
 		"rollup": "4.69.2",

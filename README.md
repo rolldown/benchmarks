@@ -22,7 +22,7 @@ All tools are configured to use a minimal configuration (as close to default set
 * includes process startup time (this advantages fully native tools, reflecting real-world CLI usage)
 
 Notes on `apps/react-dashboard`:
-* Plain `rolldown` CLI is omitted because Rolldown does not bundle CSS Modules or emit static assets; `vite` benchmarks Rolldown with CSS Modules and asset handling enabled, with `experimental: { lazyBarrel: true }` (matching Parcel and Rspack's default barrel optimization).
+* Standalone `rolldown` uses a Lightning CSS plugin to compile CSS Modules into one stylesheet and Rolldown's `asset` module type for SVG assets; both `rolldown` and `vite` enable `experimental: { lazyBarrel: true }` (matching Parcel and Rspack's default barrel optimization).
 * All tools bundle the same `./src/index.tsx` entry with code splitting enabled for the 60 lazy routes.
 
 ## How to run

@@ -8,6 +8,7 @@
     "build:vite": "vite build",
     "build:rsbuild": "rsbuild build",
     "build:rspack": "rspack build --config rspack.config.mjs",
+    "build:rolldown": "rolldown build --config rolldown.config.mjs",
     "build:esbuild": "esbuild ./src/index.tsx --bundle --minify --sourcemap --format=esm --splitting --jsx=automatic --loader:.svg=file --legal-comments=none --outdir=dist-esbuild",
     "build:parcel": "parcel build ./src/index.tsx --dist-dir dist-parcel",
     "build:bun": "bun build --outdir=dist-bun --production --sourcemap --splitting ./src/index.tsx"
