@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync, rmSync, statSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -130,8 +130,18 @@ console.log('');
 
 execSync(cmd, { stdio: 'inherit', shell: true, cwd: app });
 
-// Parse benchmark results
-const benchmarkJson = JSON.parse(readFileSync(join(app, tempJsonFile), 'utf-8'));
+// Parse benchmark results and clean up temp file
+const tempJsonPath = join(app, tempJsonFile);
+let benchmarkJson;
+try {
+  benchmarkJson = JSON.parse(readFileSync(tempJsonPath, 'utf-8'));
+} finally {
+  rmSync(tempJsonPath, { force: true });
+}
+
+if (!Array.isArray(benchmarkJson.results) || benchmarkJson.results.length === 0) {
+  throw new Error('Hyperfine JSON output contains no benchmark results');
+}
 
 // Get file sizes
 const fileSizes = getFileSizes(app, tools);
@@ -164,11 +174,13 @@ const results = benchmarkJson.results.map((result) => {
   // Get display name for the tool
   const displayName = toolDisplayNames[toolName] || toolName;
 
+  const { mean, stddev } = extractTiming(result);
+
   return {
     tool: displayName,
     version: version,
-    mean: result.mean,
-    stddev: result.stddev,
+    mean,
+    stddev,
     jsSize: sizeData?.jsSize || 0,
     cssSize: sizeData?.cssSize || 0,
     mapSize: sizeData?.mapSize || 0,
@@ -184,9 +196,6 @@ console.log('');
 console.log('Benchmark Results (sorted by time):');
 displayResults(results);
 
-// Clean up temp file
-unlinkSync(join(app, tempJsonFile));
-
 // Save to user's JSON file if specified
 if (jsonOutput) {
   const output = {
@@ -201,6 +210,22 @@ if (jsonOutput) {
     })),
   };
   writeFileSync(jsonOutput, JSON.stringify(output, null, 2));
+}
+
+function extractTiming(result) {
+  const timing = result.summary?.time_wall_clock ?? result;
+  if (timing.unit !== undefined && timing.unit !== 'second') {
+    throw new Error(
+      `Unsupported hyperfine time unit for "${result.name || result.command}": ${timing.unit}`,
+    );
+  }
+  const { mean, stddev } = timing;
+  if (!Number.isFinite(mean) || mean <= 0 || !Number.isFinite(stddev) || stddev < 0) {
+    throw new Error(
+      `Invalid hyperfine timing for "${result.name || result.command}": mean=${mean}, stddev=${stddev}`,
+    );
+  }
+  return { mean, stddev };
 }
 
 function getToolVersions(tools) {
