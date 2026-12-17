@@ -13,10 +13,10 @@
 		"react-dom": "19.3.0"
 	},
 	"devDependencies": {
-		"@rollup/plugin-commonjs": "29.0.3",
-		"@rollup/plugin-node-resolve": "16.0.3",
-		"@rollup/plugin-replace": "6.0.3",
-		"@rollup/plugin-typescript": "12.3.1",
+		"@rollup/plugin-commonjs": "29.1.2",
+		"@rollup/plugin-node-resolve": "16.1.0",
+		"@rollup/plugin-replace": "6.1.0",
+		"@rollup/plugin-typescript": "12.4.0",
 		"@rsbuild/core": "2.3.10",
 		"@rsbuild/plugin-react": "2.1.1",
 		"@rspack/cli": "2.3.7",
