@@ -64,39 +64,39 @@ Due to different native languages and architectural differences, the results may
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |        675.34 ±   5.05 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
-| parcel   | 3.0.0-alpha.5 |        855.71 ±  52.87 ms | 1.3x       | 6.07 MB | 42 B      | 16.13 MB   |
-| rolldown | 1.5.1         |       1389.38 ±  24.04 ms | 2.1x       | 4.90 MB | not found | 13.32 MB   |
-| esbuild  | 0.28.2        |       1846.07 ±  13.85 ms | 2.7x       | 5.68 MB | 38 B      | 14.26 MB   |
-| vite     | 8.4.4         |       1849.74 ±  19.07 ms | 2.7x       | 4.88 MB | not found | 13.43 MB   |
-| rspack   | 2.3.7         |       2386.80 ±  29.54 ms | 3.5x       | 4.95 MB | not found | 12.24 MB   |
-| rsbuild  | 2.3.10        |       2712.15 ±  52.88 ms | 4.0x       | 4.95 MB | not found | 12.08 MB   |
+| bun      | 1.4.5         |        777.70 ±  23.57 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
+| parcel   | 3.0.0-alpha.5 |        881.23 ±  72.27 ms | 1.1x       | 6.07 MB | 42 B      | 16.13 MB   |
+| rolldown | 1.5.1         |       1444.91 ±  24.04 ms | 1.9x       | 4.90 MB | not found | 13.32 MB   |
+| vite     | 8.4.4         |       1830.83 ±  54.37 ms | 2.4x       | 4.88 MB | not found | 13.43 MB   |
+| esbuild  | 0.28.2        |       1964.36 ±  86.34 ms | 2.5x       | 5.68 MB | 38 B      | 14.26 MB   |
+| rspack   | 2.3.7         |       2347.36 ± 134.63 ms | 3.0x       | 4.95 MB | not found | 12.24 MB   |
+| rsbuild  | 2.3.10        |       2756.37 ± 114.03 ms | 3.5x       | 4.95 MB | not found | 12.08 MB   |
 
 
 ### macOS Latest (updated 2026-12-17)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |        752.84 ± 112.83 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
-| parcel   | 3.0.0-alpha.5 |       1313.54 ± 160.36 ms | 1.7x       | 6.07 MB | 42 B      | 16.13 MB   |
-| rolldown | 1.5.1         |       2118.65 ± 312.56 ms | 2.8x       | 4.90 MB | not found | 13.32 MB   |
-| esbuild  | 0.28.2        |       2636.14 ± 347.06 ms | 3.5x       | 5.68 MB | 38 B      | 14.26 MB   |
-| rspack   | 2.3.7         |       3228.35 ± 780.98 ms | 4.3x       | 4.95 MB | not found | 12.24 MB   |
-| vite     | 8.4.4         |       3784.86 ± 989.43 ms | 5.0x       | 4.88 MB | not found | 13.43 MB   |
-| rsbuild  | 2.3.10        |      4967.45 ± 1851.09 ms | 6.6x       | 4.95 MB | not found | 12.08 MB   |
+| bun      | 1.4.5         |       1385.52 ± 528.31 ms | 1.0x       | 4.95 MB | not found | 12.39 MB   |
+| parcel   | 3.0.0-alpha.5 |       1723.16 ± 217.63 ms | 1.2x       | 6.07 MB | 42 B      | 16.13 MB   |
+| rolldown | 1.5.1         |       3100.03 ± 461.09 ms | 2.2x       | 4.90 MB | not found | 13.32 MB   |
+| vite     | 8.4.4         |       3414.77 ± 364.57 ms | 2.5x       | 4.88 MB | not found | 13.43 MB   |
+| esbuild  | 0.28.2        |       3644.89 ± 482.18 ms | 2.6x       | 5.68 MB | 38 B      | 14.26 MB   |
+| rspack   | 2.3.7         |       4293.99 ± 344.89 ms | 3.1x       | 4.95 MB | not found | 12.24 MB   |
+| rsbuild  | 2.3.10        |       4537.39 ± 700.50 ms | 3.3x       | 4.95 MB | not found | 12.08 MB   |
 
 
 ### Windows Latest (updated 2026-12-17)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS      | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | ------- | --------- | ---------- |
-| bun      | 1.4.5         |       1756.43 ±  70.83 ms | 1.0x       | 4.95 MB | not found | 12.82 MB   |
-| parcel   | 3.0.0-alpha.5 |       2097.90 ±  69.75 ms | 1.2x       | 6.07 MB | 42 B      | 16.68 MB   |
-| rolldown | 1.5.1         |       2342.56 ±  24.20 ms | 1.3x       | 4.90 MB | not found | 13.74 MB   |
-| esbuild  | 0.28.2        |       2963.67 ±  39.23 ms | 1.7x       | 5.68 MB | 38 B      | 14.68 MB   |
-| vite     | 8.4.4         |       3175.29 ± 241.69 ms | 1.8x       | 4.88 MB | not found | 13.85 MB   |
-| rspack   | 2.3.7         |       3973.14 ±  54.58 ms | 2.3x       | 4.95 MB | not found | 12.66 MB   |
-| rsbuild  | 2.3.10        |       4678.87 ±  63.27 ms | 2.7x       | 4.95 MB | not found | 12.50 MB   |
+| bun      | 1.4.5         |       1200.48 ±  54.66 ms | 1.0x       | 4.95 MB | not found | 12.82 MB   |
+| parcel   | 3.0.0-alpha.5 |       1260.72 ±  34.50 ms | 1.1x       | 6.07 MB | 42 B      | 16.68 MB   |
+| rolldown | 1.5.1         |       1754.78 ±  63.48 ms | 1.5x       | 4.90 MB | not found | 13.74 MB   |
+| esbuild  | 0.28.2        |       2101.24 ±  95.38 ms | 1.8x       | 5.68 MB | 38 B      | 14.68 MB   |
+| vite     | 8.4.4         |       2320.38 ±  64.79 ms | 1.9x       | 4.88 MB | not found | 13.85 MB   |
+| rspack   | 2.3.7         |       3263.97 ± 123.81 ms | 2.7x       | 4.95 MB | not found | 12.66 MB   |
+| rsbuild  | 2.3.10        |       3698.69 ± 136.35 ms | 3.1x       | 4.95 MB | not found | 12.50 MB   |
 
 
 <!-- BENCHMARK_END -->
@@ -109,39 +109,39 @@ Due to different native languages and architectural differences, the results may
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS       | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | -------- | --------- | ---------- |
-| bun      | 1.4.5         |        816.27 ±  10.14 ms | 1.0x       | 8.01 MB  | 362.45 KB | 29.37 MB   |
-| rolldown | 1.5.1         |       1496.64 ±  14.83 ms | 1.8x       | 8.01 MB  | 22.01 KB  | 32.81 MB   |
-| parcel   | 3.0.0-alpha.5 |       2253.16 ±  17.71 ms | 2.8x       | 11.81 MB | 22.86 KB  | 39.52 MB   |
-| esbuild  | 0.28.2        |       2316.77 ±  30.82 ms | 2.8x       | 8.99 MB  | 295.74 KB | 34.89 MB   |
-| vite     | 8.4.4         |       2357.18 ±  24.43 ms | 2.9x       | 8.01 MB  | 22.64 KB  | 32.91 MB   |
-| rspack   | 2.3.7         |       3970.31 ±  33.31 ms | 4.9x       | 7.90 MB  | 365.42 KB | 31.61 MB   |
-| rsbuild  | 2.3.10        |       4759.79 ±  47.89 ms | 5.8x       | 8.16 MB  | 409.29 KB | 31.72 MB   |
+| bun      | 1.4.5         |       1009.34 ±  53.32 ms | 1.0x       | 8.01 MB  | 362.45 KB | 29.37 MB   |
+| rolldown | 1.5.1         |       1684.52 ±  61.13 ms | 1.7x       | 8.01 MB  | 22.01 KB  | 32.81 MB   |
+| parcel   | 3.0.0-alpha.5 |       2171.58 ±  14.19 ms | 2.2x       | 11.81 MB | 22.86 KB  | 39.52 MB   |
+| vite     | 8.4.4         |       2499.75 ±  76.54 ms | 2.5x       | 8.01 MB  | 22.64 KB  | 32.91 MB   |
+| esbuild  | 0.28.2        |       2564.52 ±  94.01 ms | 2.5x       | 8.99 MB  | 295.74 KB | 34.89 MB   |
+| rspack   | 2.3.7         |       4100.12 ±  82.74 ms | 4.1x       | 7.90 MB  | 365.42 KB | 31.61 MB   |
+| rsbuild  | 2.3.10        |       4806.85 ±  62.04 ms | 4.8x       | 8.16 MB  | 409.29 KB | 31.72 MB   |
 
 
 ### macOS Latest (updated 2026-12-17)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS       | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | -------- | --------- | ---------- |
-| bun      | 1.4.5         |       1617.35 ± 243.16 ms | 1.0x       | 8.01 MB  | 362.45 KB | 29.37 MB   |
-| rolldown | 1.5.1         |       2272.98 ± 436.72 ms | 1.4x       | 8.01 MB  | 22.01 KB  | 32.81 MB   |
-| parcel   | 3.0.0-alpha.5 |       3315.77 ± 701.19 ms | 2.1x       | 11.81 MB | 22.86 KB  | 39.52 MB   |
-| esbuild  | 0.28.2        |       3748.08 ± 467.50 ms | 2.3x       | 8.99 MB  | 295.74 KB | 34.89 MB   |
-| vite     | 8.4.4         |       4113.73 ± 464.52 ms | 2.5x       | 8.01 MB  | 22.64 KB  | 32.91 MB   |
-| rsbuild  | 2.3.10        |       6995.11 ± 891.87 ms | 4.3x       | 8.16 MB  | 409.29 KB | 31.72 MB   |
-| rspack   | 2.3.7         |      7227.13 ± 1715.00 ms | 4.5x       | 7.90 MB  | 365.42 KB | 31.61 MB   |
+| bun      | 1.4.5         |       1767.08 ± 134.71 ms | 1.0x       | 8.01 MB  | 362.45 KB | 29.37 MB   |
+| rolldown | 1.5.1         |       2993.94 ± 426.15 ms | 1.7x       | 8.01 MB  | 22.01 KB  | 32.81 MB   |
+| parcel   | 3.0.0-alpha.5 |       3422.94 ± 450.84 ms | 1.9x       | 11.81 MB | 22.86 KB  | 39.52 MB   |
+| esbuild  | 0.28.2        |       4652.16 ± 532.34 ms | 2.6x       | 8.99 MB  | 295.74 KB | 34.89 MB   |
+| vite     | 8.4.4         |       4663.63 ± 467.05 ms | 2.6x       | 8.01 MB  | 22.64 KB  | 32.91 MB   |
+| rspack   | 2.3.7         |      7460.88 ± 1066.18 ms | 4.2x       | 7.90 MB  | 365.42 KB | 31.61 MB   |
+| rsbuild  | 2.3.10        |      8683.72 ± 1098.97 ms | 4.9x       | 8.16 MB  | 409.29 KB | 31.72 MB   |
 
 
 ### Windows Latest (updated 2026-12-17)
 
 | Tool     | Version       | Time (mean ± σ)           | Comparison | JS       | CSS       | Sourcemaps |
 | -------- | ------------- | ------------------------: | ---------- | -------- | --------- | ---------- |
-| bun      | 1.4.5         |       2150.58 ±  77.04 ms | 1.0x       | 8.01 MB  | 362.45 KB | 29.36 MB   |
-| rolldown | 1.5.1         |       2939.57 ±  24.70 ms | 1.4x       | 8.01 MB  | 22.01 KB  | 32.81 MB   |
-| esbuild  | 0.28.2        |       4037.15 ±  37.65 ms | 1.9x       | 8.99 MB  | 295.74 KB | 34.94 MB   |
-| parcel   | 3.0.0-alpha.5 |       4253.43 ±  32.94 ms | 2.0x       | 11.81 MB | 22.86 KB  | 39.66 MB   |
-| vite     | 8.4.4         |       4811.43 ± 494.57 ms | 2.2x       | 8.01 MB  | 22.70 KB  | 32.91 MB   |
-| rspack   | 2.3.7         |       6346.73 ± 275.90 ms | 3.0x       | 7.90 MB  | 365.42 KB | 31.68 MB   |
-| rsbuild  | 2.3.10        |       9589.27 ± 901.72 ms | 4.5x       | 8.16 MB  | 409.29 KB | 31.79 MB   |
+| bun      | 1.4.5         |       1849.77 ± 198.12 ms | 1.0x       | 8.01 MB  | 362.45 KB | 29.36 MB   |
+| rolldown | 1.5.1         |       2309.90 ±  46.00 ms | 1.2x       | 8.01 MB  | 22.01 KB  | 32.81 MB   |
+| vite     | 8.4.4         |       3332.23 ± 104.74 ms | 1.8x       | 8.01 MB  | 22.70 KB  | 32.91 MB   |
+| esbuild  | 0.28.2        |       3422.97 ± 341.74 ms | 1.9x       | 8.99 MB  | 295.74 KB | 34.94 MB   |
+| parcel   | 3.0.0-alpha.5 |       4153.53 ± 324.75 ms | 2.2x       | 11.81 MB | 22.86 KB  | 39.66 MB   |
+| rspack   | 2.3.7         |       5045.96 ± 116.03 ms | 2.7x       | 7.90 MB  | 365.42 KB | 31.68 MB   |
+| rsbuild  | 2.3.10        |       6302.98 ± 133.48 ms | 3.4x       | 8.16 MB  | 409.29 KB | 31.79 MB   |
 
 
 <!-- REACT_DASHBOARD_BENCHMARK_END -->
