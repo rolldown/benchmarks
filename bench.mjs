@@ -4,6 +4,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, rmSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { gzipSync } from 'node:zlib';
 
 // Parse command line arguments
 const { values } = parseArgs({
@@ -182,6 +183,7 @@ const results = benchmarkJson.results.map((result) => {
     mean,
     stddev,
     jsSize: sizeData?.jsSize || 0,
+    jsGzipSize: sizeData?.jsGzipSize || 0,
     cssSize: sizeData?.cssSize || 0,
     mapSize: sizeData?.mapSize || 0,
     totalSize: (sizeData?.jsSize || 0) + (sizeData?.cssSize || 0),
@@ -205,6 +207,7 @@ if (jsonOutput) {
       time_ms: (r.mean * 1000).toFixed(2),
       stddev_ms: (r.stddev * 1000).toFixed(2),
       js_size: formatSize(r.jsSize),
+      js_gzip_size: formatSize(r.jsGzipSize),
       css_size: formatSize(r.cssSize),
       sourcemaps_size: formatSize(r.mapSize),
     })),
@@ -293,11 +296,12 @@ function getFileSizes(appDir, tools) {
     const distDir = join(appDir, `dist-${tool}`);
 
     if (!existsSync(distDir)) {
-      results.push({ tool, jsSize: 0, cssSize: 0, mapSize: 0 });
+      results.push({ tool, jsSize: 0, jsGzipSize: 0, cssSize: 0, mapSize: 0 });
       continue;
     }
 
     let jsSize = 0;
+    let jsGzipSize = 0;
     let cssSize = 0;
     let mapSize = 0;
 
@@ -310,14 +314,17 @@ function getFileSizes(appDir, tools) {
           mapSize += stats.size;
         } else if (filePath.endsWith('.js')) {
           jsSize += stats.size;
+          if (stats.size > 0) {
+            jsGzipSize += gzipSync(readFileSync(filePath)).length;
+          }
         } else if (filePath.endsWith('.css')) {
           cssSize += stats.size;
         }
       }
 
-      results.push({ tool, jsSize, cssSize, mapSize });
+      results.push({ tool, jsSize, jsGzipSize, cssSize, mapSize });
     } catch (error) {
-      results.push({ tool, jsSize: 0, cssSize: 0, mapSize: 0 });
+      results.push({ tool, jsSize: 0, jsGzipSize: 0, cssSize: 0, mapSize: 0 });
     }
   }
 
@@ -342,6 +349,7 @@ function displayResults(results) {
       time: `${meanPadded} ± ${stddevPadded} ms`,
       comparison: comparison,
       js: result.jsSize > 0 ? formatSize(result.jsSize) : 'not found',
+      jsGzip: result.jsGzipSize > 0 ? formatSize(result.jsGzipSize) : 'not found',
       css: result.cssSize > 0 ? formatSize(result.cssSize) : 'not found',
       maps: result.mapSize > 0 ? formatSize(result.mapSize) : 'not found',
     };
@@ -353,6 +361,7 @@ function displayResults(results) {
     time: 25,
     comparison: Math.max(10, ...data.map(d => d.comparison.length)),
     js: Math.max(2, ...data.map(d => d.js.length)),
+    jsGzip: Math.max(9, ...data.map(d => d.jsGzip.length)),
     css: Math.max(3, ...data.map(d => d.css.length)),
     maps: Math.max(10, ...data.map(d => d.maps.length)),
   };
@@ -364,6 +373,7 @@ function displayResults(results) {
     ' | ' + 'Time (mean ± σ)'.padEnd(colWidths.time) +
     ' | ' + 'Comparison'.padEnd(colWidths.comparison) +
     ' | ' + 'JS'.padEnd(colWidths.js) +
+    ' | ' + 'JS (gzip)'.padEnd(colWidths.jsGzip) +
     ' | ' + 'CSS'.padEnd(colWidths.css) +
     ' | ' + 'Sourcemaps'.padEnd(colWidths.maps) +
     ' |'
@@ -375,6 +385,7 @@ function displayResults(results) {
     ' | ' + '-'.repeat(colWidths.time - 1) + ':' +
     ' | ' + '-'.repeat(colWidths.comparison) +
     ' | ' + '-'.repeat(colWidths.js) +
+    ' | ' + '-'.repeat(colWidths.jsGzip) +
     ' | ' + '-'.repeat(colWidths.css) +
     ' | ' + '-'.repeat(colWidths.maps) +
     ' |'
@@ -388,6 +399,7 @@ function displayResults(results) {
       ' | ' + row.time.padStart(colWidths.time) +
       ' | ' + row.comparison.padEnd(colWidths.comparison) +
       ' | ' + row.js.padEnd(colWidths.js) +
+      ' | ' + row.jsGzip.padEnd(colWidths.jsGzip) +
       ' | ' + row.css.padEnd(colWidths.css) +
       ' | ' + row.maps.padEnd(colWidths.maps) +
       ' |'
