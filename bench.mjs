@@ -334,6 +334,15 @@ function getFileSizes(appDir, tools) {
 function displayResults(results) {
   // Find the minimum mean time for comparison
   const minMean = Math.min(...results.map(r => r.mean));
+  const canRank = results.length > 1;
+  const minPositive = (getter) =>
+    canRank && results.every(r => getter(r) > 0)
+      ? Math.min(...results.map(getter))
+      : null;
+  const minJsSize = minPositive(r => r.jsSize);
+  const minJsGzipSize = minPositive(r => r.jsGzipSize);
+  const minMapSize = minPositive(r => r.mapSize);
+  const markBest = (value, isBest) => (isBest ? `🏆 ${value}` : value);
 
   // Calculate column widths
   const data = results.map(result => {
@@ -342,23 +351,24 @@ function displayResults(results) {
     // Pad to format: "XXXX.XX ± XXX.XX ms"
     const meanPadded = meanMs.padStart(7);   // Max: "9999.99"
     const stddevPadded = stddevMs.padStart(6); // Max: "999.99"
+    const time = `${meanPadded} ± ${stddevPadded} ms`;
     const comparison = (result.mean / minMean).toFixed(1) + 'x';
     return {
       tool: result.tool,
       version: result.version,
-      time: `${meanPadded} ± ${stddevPadded} ms`,
+      time: canRank && result.mean === minMean ? `🏆 ${time.trimStart()}` : time,
       comparison: comparison,
-      js: result.jsSize > 0 ? formatSize(result.jsSize) : 'not found',
-      jsGzip: result.jsGzipSize > 0 ? formatSize(result.jsGzipSize) : 'not found',
+      js: result.jsSize > 0 ? markBest(formatSize(result.jsSize), result.jsSize === minJsSize) : 'not found',
+      jsGzip: result.jsGzipSize > 0 ? markBest(formatSize(result.jsGzipSize), result.jsGzipSize === minJsGzipSize) : 'not found',
       css: result.cssSize > 0 ? formatSize(result.cssSize) : 'not found',
-      maps: result.mapSize > 0 ? formatSize(result.mapSize) : 'not found',
+      maps: result.mapSize > 0 ? markBest(formatSize(result.mapSize), result.mapSize === minMapSize) : 'not found',
     };
   });
 
   const colWidths = {
     tool: Math.max(4, ...data.map(d => d.tool.length)),
     version: Math.max(7, ...data.map(d => d.version.length)),
-    time: 25,
+    time: Math.max(25, ...data.map(d => d.time.length)),
     comparison: Math.max(10, ...data.map(d => d.comparison.length)),
     js: Math.max(2, ...data.map(d => d.js.length)),
     jsGzip: Math.max(9, ...data.map(d => d.jsGzip.length)),
