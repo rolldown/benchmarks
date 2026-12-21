@@ -22,7 +22,7 @@
 		"@rspack/cli": "2.3.7",
 		"@rspack/core": "2.3.7",
 		"esbuild": "0.28.2",
-		"glob": "15.0.5",
+		"glob": "15.0.8",
 		"lightningcss": "1.33.0",
 		"parcel": "3.0.0-alpha.5",
 		"rolldown": "1.5.1",
